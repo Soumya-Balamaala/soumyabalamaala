@@ -7,8 +7,9 @@ const CONTENT_W_MM = 190;
 const CONTENT_H_MM = 277;
 const PX_PER_MM = 96 / 25.4;
 const PAGE_H = CONTENT_H_MM * PX_PER_MM;
-// Narrower than an A4 page plus some room: show the resume as one flowing card instead.
-const MIN_VIEWPORT = 840;
+const A4_W_MM = 210;
+// Below this scale (phones) the pages would be too small to read: show one flowing card instead.
+const MIN_FIT = 0.6;
 // Places page 2 may start: the header, each section, and each entry, bullet or paragraph inside one.
 // Whole entries and sections first; single bullets or paragraphs only if that would leave page 1 a quarter empty.
 const BREAKS = '.resume-card > *, .resume-card .print-keep';
@@ -83,17 +84,19 @@ function computeLayout(box: HTMLElement): Layout | null {
 
 /**
  * Shows the resume as A4 pages (at most two), shrinking the text only as much as needed to fit.
- * Page 2 starts at the first whole entry that doesn't fit on page 1. On narrow screens and in print
- * the resume flows as one card (print has its own two-page fit).
+ * Page 2 starts at the first whole entry that doesn't fit on page 1. The pages are scaled down to the
+ * column width so they never run under the cover letter, and the same two pages are what gets printed.
+ * Phones show the resume as one scrolling card on screen.
  */
 export function ResumePages({ children }: { children: ReactNode }) {
   const boxRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
+  const [fit, setFit] = useState(1);
 
   const run = useCallback(() => {
     const box = boxRef.current;
-    if (!box || window.innerWidth < MIN_VIEWPORT) return setLayout(null);
-    setLayout(computeLayout(box));
+    if (box) setLayout(computeLayout(box));
   }, []);
 
   useLayoutEffect(run, [run]);
@@ -104,23 +107,27 @@ export function ResumePages({ children }: { children: ReactNode }) {
       clearTimeout(t);
       t = setTimeout(run, 150);
     };
-    window.addEventListener('resize', later);
     document.fonts?.ready.then(run).catch(() => {});
     // The photo can change the header height once it loads.
     boxRef.current?.querySelectorAll('img').forEach((img) => img.complete || img.addEventListener('load', later, { once: true }));
+    // Scale the A4 pages to the space the column has (browser zoom, narrow windows, cover letter alongside).
+    const wrap = wrapRef.current;
+    const ro = wrap ? new ResizeObserver(() => setFit(Math.min(1, wrap.clientWidth / (A4_W_MM * PX_PER_MM)))) : null;
+    if (wrap) ro?.observe(wrap);
     return () => {
       clearTimeout(t);
-      window.removeEventListener('resize', later);
+      ro?.disconnect();
     };
   }, [run]);
 
+  const paged = layout !== null && fit >= MIN_FIT;
   const twoPages = layout ? layout.total - layout.cut > 1 : false;
   const page = (offset: number, height: number, hidden: boolean, key: string) => (
     <div
       key={key}
       aria-hidden={hidden || undefined}
       inert={hidden || undefined}
-      className="mx-auto h-[297mm] w-[210mm] bg-white p-[10mm] shadow-lg"
+      className="resume-page mx-auto h-[297mm] w-[210mm] overflow-hidden bg-white p-[10mm] shadow-lg print:h-[277mm] print:w-[190mm] print:p-0 print:shadow-none"
     >
       <div className="overflow-hidden" style={{ height: `${height * layout!.zoom}px` }}>
         <div className="resume-paged" style={{ zoom: layout!.zoom, width: `${layout!.widthMm}mm`, marginTop: -offset }}>
@@ -131,12 +138,15 @@ export function ResumePages({ children }: { children: ReactNode }) {
   );
 
   return (
-    <>
-      {/* The original card: used for print and narrow screens, and found first by the print fit. */}
-      <div className={layout ? 'hidden print:block' : ''}>{children}</div>
+    <div ref={wrapRef} className="w-full">
+      {/* One flowing card: phones on screen, and print if the pages could not be measured. */}
+      <div className={`resume-flow ${paged ? 'hidden' : ''} ${layout ? 'print:hidden' : ''}`}>{children}</div>
 
       {layout && (
-        <div className="flex flex-col gap-6 print:hidden">
+        <div
+          className={`resume-pages flex-col gap-6 print:flex print:gap-0 ${paged ? 'flex' : 'hidden'}`}
+          style={{ ['--fit' as string]: fit }}
+        >
           {page(0, layout.end1, false, 'p1')}
           {twoPages && page(layout.start2, layout.total - layout.start2, true, 'p2')}
         </div>
@@ -148,6 +158,6 @@ export function ResumePages({ children }: { children: ReactNode }) {
           {children}
         </div>
       </div>
-    </>
+    </div>
   );
 }

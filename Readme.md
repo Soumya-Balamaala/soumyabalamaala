@@ -10,6 +10,14 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.27.3 — Two-page resume download, no overlap, cleaner header (2026-12-07)
+
+- Save as PDF prints the same two A4 pages shown on screen, so the resume no longer spills onto a third page.
+- The A4 pages scale down to fit their column (browser zoom, narrower windows), so the resume no longer runs under the cover letter.
+- "Download" button renamed to "Download Resume".
+- Header contact details show without labels (Mobile, Email, …); screen readers still hear them.
+- `SOU-api-documentation.md` added to .gitignore.
+
 ### v2.27.2 — Resume shown as two A4 pages, larger text (2026-12-07)
 
 - Resume text is about 1pt larger (body 11pt, entry titles 11.5pt, headings 13pt, name 24pt).

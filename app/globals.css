@@ -160,7 +160,7 @@
     min-height: 0 !important; height: auto !important; padding: 0 !important; overflow: visible !important;
   }
   /* Scale set by the Download button so the resume fits in 2 pages. */
-  body[data-printing="resume"] #panel-resume .resume-card { zoom: var(--resume-zoom, 1); width: var(--resume-width, 190mm) !important; }
+  body[data-printing="resume"] #panel-resume .resume-flow .resume-card { zoom: var(--resume-zoom, 1); width: var(--resume-width, 190mm) !important; }
   /* Keep entries, bullets and paragraphs whole; move them to the next page instead of splitting. */
   .resume-card .print-keep, .resume-card li, .resume-card .resume-html p { break-inside: avoid; page-break-inside: avoid; }
   .resume-card h1, .resume-card h2, .resume-card h3 { break-after: avoid; page-break-after: avoid; }
@@ -173,4 +173,11 @@
 .resume-paged .resume-card {
   box-shadow: none !important; max-width: none !important; width: 100% !important;
   min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; overflow: visible !important;
+}
+/* The A4 pages shrink to fit the column on screen; in print each one fills a printed page. */
+@media screen { .resume-pages { zoom: var(--fit, 1); } }
+@media print {
+  .resume-pages { zoom: 1 !important; }
+  .resume-page { break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+  .resume-page:last-child { break-after: auto; page-break-after: auto; }
 }

@@ -52,7 +52,9 @@ export function ProfileGrid({ info, justify = 'justify-start' }: { info: BasicIn
     <div className={`flex flex-wrap ${justify} gap-x-2 gap-y-1 text-[11pt] leading-snug text-black min-w-0`}>
       {items.map((it, i) => (
         <span key={it.key} className="break-words [overflow-wrap:anywhere]">
-          <b>{it.label}:</b> {it.value}
+          {/* Labels are left out visually; screen readers still hear them. */}
+          <span className="sr-only">{it.label}: </span>
+          {it.value}
           {/* Separator after every pair except the last. */}
           {i < items.length - 1 && <span aria-hidden="true" className="ml-2">|</span>}
         </span>

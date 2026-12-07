@@ -159,7 +159,7 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
     <div className="mx-auto w-full max-w-[210mm] lg:max-w-[calc(420mm+1.5rem)]">
       <div className="no-print flex flex-wrap gap-2 mb-4">
         <button type="button" onClick={() => download('resume')} className={`${btn} bg-black text-white hover:bg-gray-800`}>
-          <Download size={16} /> Download
+          <Download size={16} /> Download Resume
         </button>
         {hasLetter && (
           <button type="button" onClick={() => download('letter')} className={`${btn} border border-black text-black bg-white hover:bg-gray-100`}>
