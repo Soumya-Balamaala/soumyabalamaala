@@ -57,13 +57,13 @@ function layoutOf(section: ResumeSection) {
 }
 
 function SectionTitle({ title }: { title?: string }) {
-  return title ? <h2 className="text-[12pt] font-bold uppercase text-black mb-1">{title}</h2> : null;
+  return title ? <h2 className="text-[13pt] font-bold uppercase text-black mb-1">{title}</h2> : null;
 }
 
 /** Title line with the dates on the right, or the dates on their own line below. */
 function EntryHead({ title, link, dates, datesBelow, centered }: { title: string; link?: string; dates: string; datesBelow: boolean; centered: boolean }) {
   const heading = title ? (
-    <h3 className="text-[10.5pt] font-bold text-gray-900 break-words">
+    <h3 className="text-[11.5pt] font-bold text-gray-900 break-words">
       {link ? <a href={link} target="_blank" rel="noopener noreferrer" className="hover:underline">{title}</a> : title}
     </h3>
   ) : null;
@@ -71,14 +71,14 @@ function EntryHead({ title, link, dates, datesBelow, centered }: { title: string
     return (
       <>
         {heading}
-        {dates && <p className="text-[10pt] text-gray-800">{dates}</p>}
+        {dates && <p className="text-[11pt] text-gray-800">{dates}</p>}
       </>
     );
   }
   return (title || dates) ? (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4">
       {heading}
-      {dates && <span className="text-[10pt] text-gray-800 whitespace-nowrap ml-auto">{dates}</span>}
+      {dates && <span className="text-[11pt] text-gray-800 whitespace-nowrap ml-auto">{dates}</span>}
     </div>
   ) : null;
 }
@@ -96,16 +96,16 @@ function Timeline({ entries, heading, lay }: { entries: TimelineEntry[]; heading
           <div key={i} className="print-keep break-inside-avoid-page">
             {i === 0 && lay.columns === 1 && <SectionTitle title={heading} />}
             <EntryHead title={title} link={e.link} dates={dateLine(e, lay.showDuration)} datesBelow={lay.datesBelow} centered={lay.align !== 'left'} />
-            {meta && <p className="text-[10pt] font-semibold text-gray-800">{meta}</p>}
+            {meta && <p className="text-[11pt] font-semibold text-gray-800">{meta}</p>}
             {e.link?.trim() && (
-              <p className="text-[10pt] text-gray-800 break-words [overflow-wrap:anywhere]">
+              <p className="text-[11pt] text-gray-800 break-words [overflow-wrap:anywhere]">
                 <span className="font-semibold">Link: </span>
                 <a href={/^https?:\/\//i.test(e.link) ? e.link : `https://${e.link}`} target="_blank" rel="noopener noreferrer" className="underline">
                   {e.link.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}
                 </a>
               </p>
             )}
-            {e.description && <div className="resume-html text-[10pt] text-gray-800 mt-0.5" dangerouslySetInnerHTML={{ __html: e.description }} />}
+            {e.description && <div className="resume-html text-[11pt] text-gray-800 mt-0.5" dangerouslySetInnerHTML={{ __html: e.description }} />}
           </div>
         );
       })}
@@ -122,9 +122,9 @@ function Education({ entries, lay }: { entries: EducationEntry[]; lay: Lay }) {
         return (
           <div key={i} className="print-keep break-inside-avoid-page">
             <EntryHead title={title} dates={dateLine(e, lay.showDuration)} datesBelow={lay.datesBelow} centered={lay.align !== 'left'} />
-            {place && <p className="text-[10pt] font-semibold text-gray-800">{place}</p>}
-            {e.grade?.trim() && <p className="text-[10pt] text-gray-800">{e.grade}</p>}
-            {e.description && <div className="resume-html text-[10pt] text-gray-800 mt-0.5" dangerouslySetInnerHTML={{ __html: e.description }} />}
+            {place && <p className="text-[11pt] font-semibold text-gray-800">{place}</p>}
+            {e.grade?.trim() && <p className="text-[11pt] text-gray-800">{e.grade}</p>}
+            {e.description && <div className="resume-html text-[11pt] text-gray-800 mt-0.5" dangerouslySetInnerHTML={{ __html: e.description }} />}
           </div>
         );
       })}
@@ -138,12 +138,12 @@ function renderBody(section: ResumeSection, lay: Lay) {
   const listCls = lay.align === 'left' ? 'list-disc pl-5' : 'list-none pl-0';
   switch (section.type) {
     case 'richText':
-      return c.html ? <div className={`resume-html text-[10pt] text-gray-800 ${TEXT_COLS[lay.columns]}`} dangerouslySetInnerHTML={{ __html: c.html }} /> : null;
+      return c.html ? <div className={`resume-html text-[11pt] text-gray-800 ${TEXT_COLS[lay.columns]}`} dangerouslySetInnerHTML={{ __html: c.html }} /> : null;
     case 'bulletList': {
       const items = (c.items ?? []).filter(Boolean);
       if (!items.length) return null;
       return (
-        <ul className={`${listCls} text-[10pt] text-gray-800 m-0 ${GRID[lay.columns]}`}>
+        <ul className={`${listCls} text-[11pt] text-gray-800 m-0 ${GRID[lay.columns]}`}>
           {items.map((it, i) => <li key={i} className="break-words">{it}</li>)}
         </ul>
       );
@@ -152,7 +152,7 @@ function renderBody(section: ResumeSection, lay: Lay) {
       const entries = (c.entries ?? []).filter((e) => e.key || e.value);
       if (!entries.length) return null;
       return (
-        <ul className={`${listCls} text-[10pt] text-gray-800 list-outside m-0 ${GRID[lay.columns]}`}>
+        <ul className={`${listCls} text-[11pt] text-gray-800 list-outside m-0 ${GRID[lay.columns]}`}>
           {entries.map((e, i) => (
             <li key={i} className="break-words">
               {e.key && <span className="font-semibold">{e.key}: </span>}

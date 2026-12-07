@@ -30,10 +30,10 @@ export function ResumeView({ resume }: { resume: PublicResume }) {
           </div>
         )}
         <div className={`min-w-0 flex-1 w-full ${TEXT_ALIGN[align]}`}>
-          <h1 className="text-[22pt] leading-none font-bold break-words mb-2">
+          <h1 className="text-[24pt] leading-none font-bold break-words mb-2">
             {info.fullName?.trim()}
           </h1>
-          {info.title?.trim() && <p className="text-[11pt] font-semibold mb-1 break-words">{info.title}</p>}
+          {info.title?.trim() && <p className="text-[12pt] font-semibold mb-1 break-words">{info.title}</p>}
           <ProfileGrid info={info} justify={JUSTIFY[align]} />
         </div>
       </div>

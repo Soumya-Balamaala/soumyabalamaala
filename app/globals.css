@@ -168,3 +168,9 @@
   body[data-printing="letter"] #panel-resume { display: none !important; }
   body[data-printing="resume"] #panel-resume, body[data-printing="letter"] #panel-letter { display: block !important; }
 }
+
+/* Resume shown as A4 pages: the card loses its own frame, the page supplies it. */
+.resume-paged .resume-card {
+  box-shadow: none !important; max-width: none !important; width: 100% !important;
+  min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; overflow: visible !important;
+}

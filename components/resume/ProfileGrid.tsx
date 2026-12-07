@@ -49,7 +49,7 @@ export function ProfileGrid({ info, justify = 'justify-start' }: { info: BasicIn
   ];
 
   return (
-    <div className={`flex flex-wrap ${justify} gap-x-2 gap-y-1 text-[10pt] leading-snug text-black min-w-0`}>
+    <div className={`flex flex-wrap ${justify} gap-x-2 gap-y-1 text-[11pt] leading-snug text-black min-w-0`}>
       {items.map((it, i) => (
         <span key={it.key} className="break-words [overflow-wrap:anywhere]">
           <b>{it.label}:</b> {it.value}

@@ -10,6 +10,12 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.27.2 — Resume shown as two A4 pages, larger text (2026-12-07)
+
+- Resume text is about 1pt larger (body 11pt, entry titles 11.5pt, headings 13pt, name 24pt).
+- On screens 840px and wider the resume is shown as separate A4 pages (at most two), shrinking the text only as much as needed to fit. Page 2 starts at the first whole section or entry that does not fit; the section divider is hidden at the page break.
+- Phones keep the single scrolling card; Save as PDF keeps its own two-page fit.
+
 ### v2.27.1 — Project links on resumes, empty resumes hidden (2026-12-07)
 
 - Projects and experience entries with a link show it on its own line ("Link: rowthfarms.com"), clickable and visible in the PDF.

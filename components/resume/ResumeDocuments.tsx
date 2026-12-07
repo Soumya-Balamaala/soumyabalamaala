@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Download, FileText } from 'lucide-react';
 import { ACCODE } from '@/lib/api/shared';
+import { ResumePages } from './ResumePages';
 
 type Tab = 'resume' | 'letter';
 
@@ -191,7 +192,7 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
 
       <div className={hasLetter ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch print:block' : ''}>
         <div id="panel-resume" role={hasLetter ? 'tabpanel' : undefined} aria-labelledby={hasLetter ? 'tab-resume' : undefined} className={`min-w-0 h-full print:h-auto ${hasLetter && tab !== 'resume' ? 'hidden lg:block' : ''}`}>
-          {resumeNode}
+          <ResumePages>{resumeNode}</ResumePages>
         </div>
         {hasLetter && (
           <div id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" className={`min-w-0 h-full print:h-auto ${tab !== 'letter' ? 'hidden lg:block' : ''}`}>
