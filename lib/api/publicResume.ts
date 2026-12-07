@@ -15,16 +15,57 @@ export interface TimelineEntry {
   description?: string;
 }
 
+export interface EducationEntry {
+  degree?: string;
+  fieldOfStudy?: string;
+  institution?: string;
+  board?: string;
+  location?: string;
+  startDate?: string;
+  endDate?: string;
+  current?: boolean;
+  grade?: string;
+  description?: string;
+}
+
+export type Align = 'left' | 'center' | 'right';
+
+/** Every section's layout, as the console sends it (defaults filled in for older resumes). */
+export interface SectionLayout {
+  align?: Align;
+  /** Dated sections: dates on the right of the title, or on their own line below. */
+  dates?: 'right' | 'below';
+  /** Add "(3 Years 3 Months)" after the dates. */
+  showDuration?: boolean;
+  /** Items or rich text in 1–3 columns (one column on phones). */
+  columns?: number;
+}
+
 export interface ResumeSection {
   id: string | number;
   title?: string;
-  type: 'richText' | 'bulletList' | 'keyValue' | 'timeline' | string;
+  type: 'richText' | 'bulletList' | 'keyValue' | 'timeline' | 'education' | string;
   order?: number;
   content?: {
     html?: string;
     items?: string[];
-    entries?: Array<{ key?: string; value?: string } & TimelineEntry>;
+    entries?: Array<{ key?: string; value?: string } & TimelineEntry & EducationEntry>;
+    layout?: SectionLayout;
   };
+}
+
+/** Header layout: alignment of the name and details, photo position, details per row. */
+export interface HeaderLayout {
+  align?: Align;
+  photo?: 'right' | 'left' | 'top';
+  columns?: number;
+}
+
+export interface CoverLetterLayout {
+  hidden?: string[];
+  headerAlign?: Align;
+  align?: Align;
+  order?: string[];
 }
 
 export interface BasicInfo {
@@ -43,6 +84,7 @@ export interface BasicInfo {
   currentCtc?: string;
   expectedCtc?: string;
   links?: Array<{ label?: string; url?: string } | string>;
+  layout?: HeaderLayout;
 }
 
 export interface CoverLetter {
@@ -52,9 +94,14 @@ export interface CoverLetter {
   candidateName?: string;
   candidateEmail?: string;
   candidatePhone?: string;
+  candidateTitle?: string;
+  candidateLocation?: string;
+  headerNote?: string;
+  closing?: string;
   keySkills?: string[];
   subject?: string;
   body?: string;
+  layout?: CoverLetterLayout;
   updatedAt?: string;
 }
 

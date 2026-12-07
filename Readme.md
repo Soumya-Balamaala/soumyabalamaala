@@ -10,6 +10,13 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.27.0 — Resume & cover letter follow the console layout (2026-12-07)
+
+- Resume header: name/details alignment and photo position (left, right or top) from the console, plus the job title under the name.
+- Sections: per-section alignment, 1–3 columns, dates on the right or below, optional duration, and a new Education section type.
+- Cover letter: console block order and hidden blocks, header and body alignment; header with title, location and note, "Date:", "To," recipient, bold subject, key skills and custom sign-off.
+- Clearer paragraph spacing in cover letters; centred bullet lists keep their markers.
+
 ### v2.26.1 — Resume dialog opens resume pages, local Hero photo (2026-12-07)
 
 - Download CV dialog: each resume (General, UAE…) opens its resume page in a new tab instead of

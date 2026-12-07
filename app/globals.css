@@ -143,6 +143,11 @@
 .resume-html ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 0.25em; }
 .resume-html a { color: #000; text-decoration: underline; }
 .resume-html { overflow-wrap: anywhere; }
+/* Cover letter: a clear gap between body paragraphs. */
+.cover-letter-body p { margin: 0 0 0.75em; }
+.cover-letter-body p:last-child { margin-bottom: 0; }
+/* Centred or right-aligned bullet lists keep their marker next to the text. */
+.text-center .resume-html ul, .text-right .resume-html ul { list-style-position: inside; padding-left: 0; }
 
 @media print {
   /* Real page margins so every page (not just the first) gets top/bottom space. */

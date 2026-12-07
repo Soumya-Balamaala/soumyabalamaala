@@ -9,7 +9,7 @@ function href(url: string) {
   return /^https?:\/\//i.test(url) ? url : `https://${url}`;
 }
 
-export function ProfileGrid({ info }: { info: BasicInfo }) {
+export function ProfileGrid({ info, justify = 'justify-start' }: { info: BasicInfo; justify?: string }) {
   const hasPhoto = !!clean(info.photoUrl);
   const contacts: Array<{ label: string; text: string; link: string }> = [];
   const phone = clean(info.phone);
@@ -49,7 +49,7 @@ export function ProfileGrid({ info }: { info: BasicInfo }) {
   ];
 
   return (
-    <div className="flex flex-wrap gap-x-2 gap-y-1 text-[10pt] leading-snug text-black min-w-0">
+    <div className={`flex flex-wrap ${justify} gap-x-2 gap-y-1 text-[10pt] leading-snug text-black min-w-0`}>
       {items.map((it, i) => (
         <span key={it.key} className="break-words [overflow-wrap:anywhere]">
           <b>{it.label}:</b> {it.value}
