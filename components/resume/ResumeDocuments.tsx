@@ -190,13 +190,13 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
         </div>
       )}
 
-      <div className={hasLetter ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch print:block' : ''}>
-        <div id="panel-resume" role={hasLetter ? 'tabpanel' : undefined} aria-labelledby={hasLetter ? 'tab-resume' : undefined} className={`min-w-0 h-full print:h-auto ${hasLetter && tab !== 'resume' ? 'hidden lg:block' : ''}`}>
+      <div className={hasLetter ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-start print:block' : ''}>
+        <div id="panel-resume" role={hasLetter ? 'tabpanel' : undefined} aria-labelledby={hasLetter ? 'tab-resume' : undefined} className={`min-w-0 ${hasLetter && tab !== 'resume' ? 'hidden lg:block' : ''}`}>
           <ResumePages>{resumeNode}</ResumePages>
         </div>
         {hasLetter && (
-          <div id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" className={`min-w-0 h-full print:h-auto ${tab !== 'letter' ? 'hidden lg:block' : ''}`}>
-            {letterNode}
+          <div id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" className={`min-w-0 ${tab !== 'letter' ? 'hidden lg:block' : ''}`}>
+            <ResumePages maxPages={1}>{letterNode}</ResumePages>
           </div>
         )}
       </div>

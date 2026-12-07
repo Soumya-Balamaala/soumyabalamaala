@@ -28,12 +28,12 @@ interface Layout {
 }
 
 /** Lays the card out at the width that zoom `z` gives, and returns where page 2 starts and whether it all fits on two pages. */
-function measure(box: HTMLElement, z: number) {
+function measure(box: HTMLElement, z: number, maxPages = 2) {
   box.style.width = `${CONTENT_W_MM / z}mm`;
   const card = box.querySelector<HTMLElement>('.resume-card');
   if (!card) return null;
   const total = card.offsetHeight;
-  if (total * z <= PAGE_H) return { cut: total, end1: total, start2: total, total, fits: true };
+  if (total * z <= PAGE_H || maxPages === 1) return { cut: total, end1: total, start2: total, total, fits: total * z <= PAGE_H };
   const top = card.getBoundingClientRect().top;
   const lastFit = (sel: string) => {
     let best = 0;
@@ -63,21 +63,21 @@ function measure(box: HTMLElement, z: number) {
   return { cut, end1, start2, total, fits: (total - cut) * z <= PAGE_H };
 }
 
-function computeLayout(box: HTMLElement): Layout | null {
-  let best = measure(box, 1);
+function computeLayout(box: HTMLElement, maxPages: number): Layout | null {
+  let best = measure(box, 1, maxPages);
   if (!best) return null;
   let zoom = 1;
   if (!best.fits) {
-    // Largest zoom that still fits on two pages.
+    // Largest zoom that still fits on maxPages pages.
     let lo = 0.4;
     let hi = 1;
     for (let i = 0; i < 14; i++) {
       const mid = (lo + hi) / 2;
-      if (measure(box, mid)?.fits) lo = mid;
+      if (measure(box, mid, maxPages)?.fits) lo = mid;
       else hi = mid;
     }
     zoom = lo;
-    best = measure(box, zoom)!;
+    best = measure(box, zoom, maxPages)!;
   }
   return { zoom, widthMm: CONTENT_W_MM / zoom, cut: best.cut, end1: best.end1, start2: best.start2, total: best.total };
 }
@@ -88,7 +88,8 @@ function computeLayout(box: HTMLElement): Layout | null {
  * column width so they never run under the cover letter, and the same two pages are what gets printed.
  * Phones show the resume as one scrolling card on screen.
  */
-export function ResumePages({ children }: { children: ReactNode }) {
+/** maxPages: 2 for the resume, 1 for the cover letter. */
+export function ResumePages({ children, maxPages = 2 }: { children: ReactNode; maxPages?: 1 | 2 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
@@ -96,8 +97,8 @@ export function ResumePages({ children }: { children: ReactNode }) {
 
   const run = useCallback(() => {
     const box = boxRef.current;
-    if (box) setLayout(computeLayout(box));
-  }, []);
+    if (box) setLayout(computeLayout(box, maxPages));
+  }, [maxPages]);
 
   useLayoutEffect(run, [run]);
 

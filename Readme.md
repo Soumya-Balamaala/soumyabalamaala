@@ -10,6 +10,11 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.27.4 — A4 sheets for resume and cover letter (2026-12-07)
+
+- The cover letter is shown and downloaded as one A4 sheet, shrinking the text only if needed; it no longer stretches to the resume's height.
+- The resume stays at most two A4 sheets, on screen and in the download.
+
 ### v2.27.3 — Two-page resume download, no overlap, cleaner header (2026-12-07)
 
 - Save as PDF prints the same two A4 pages shown on screen, so the resume no longer spills onto a third page.
