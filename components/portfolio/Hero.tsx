@@ -5,8 +5,6 @@ import { ArrowRight, Download, Linkedin, MessageSquareMore } from 'lucide-react'
 import { Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { contactInfo } from '@/lib/portfolio-data';
-import { useTenantConfig } from '@/lib/query/hooks';
-import { resolveApiUrl } from '@/lib/utils';
 import { ResumeDialog } from './ResumeDialog';
 
 // Display serif for the greeting, as in the reference design.
@@ -25,9 +23,8 @@ const fadeUp = (delay = 0) => ({
 });
 
 export function Hero() {
-  const { data: tenantConfig } = useTenantConfig();
-  const pic = tenantConfig?.settings?.professionalPic;
-  const profilePic = pic ? resolveApiUrl(pic) : '/Soumya.png';
+  // Always the local, full-resolution photo: the console's copy is smaller and looks blurred when stretched.
+  const profilePic = '/Soumya.png';
   const linkedinHandle = contactInfo.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
   return (

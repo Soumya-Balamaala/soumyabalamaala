@@ -10,6 +10,13 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.26.1 — Resume dialog opens resume pages, local Hero photo (2026-12-07)
+
+- Download CV dialog: each resume (General, UAE…) opens its resume page in a new tab instead of
+  downloading directly. The page has the Download and Download Cover Letter buttons, so the separate
+  cover-letter row is gone.
+- The Hero photo always uses the local `/Soumya.png`; the console's smaller copy looked blurred.
+
 ### v2.26.0 — Redesign, resume-based content & DMV Console API update (2026-12-07)
 
 - **Data layer:** TanStack Query with retries and a session cache replaces the zustand stores.
