@@ -1,21 +1,15 @@
 'use client';
 
-import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Briefcase, MapPin, UserPlus } from 'lucide-react';
 import { Reveal, StaggerContainer, StaggerItem } from './motion';
-import { useJobPostingsStore } from '@/lib/stores/jobPostingsStore';
+import { useJobPostings } from '@/lib/query/hooks';
+import { RetryButton } from './RetryButton';
 import { ReferralUploadForm } from './ReferralUploadForm';
 
 export function ReferralHub() {
-  const { data: jobs, status, load } = useJobPostingsStore();
-  const jobsLoading = status === 'idle' || status === 'loading';
-  const jobsError = status === 'error';
-
-  useEffect(() => {
-    load();
-  }, [load]);
+  const { data: jobs = [], isPending: jobsLoading, isError: jobsError, refetch, isFetching } = useJobPostings();
 
   return (
     <section className="section-padding bg-gradient-to-b from-white to-sage-light/20">
@@ -30,7 +24,7 @@ export function ReferralHub() {
         </Reveal>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
-          <div id="open-jobs">
+          <div id="open-jobs" className="min-w-0">
             <Reveal>
               <div className="mb-8 flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-card bg-navy text-white">
@@ -43,9 +37,7 @@ export function ReferralHub() {
             {jobsLoading ? (
               <p className="text-left text-sm text-slate-light">Loading open roles...</p>
             ) : jobsError ? (
-              <p className="text-left text-sm text-red-600">
-                Couldn&apos;t load open roles right now. Please try again later.
-              </p>
+              <RetryButton message="Couldn't load open roles right now." onRetry={() => refetch()} retrying={isFetching} />
             ) : jobs.length === 0 ? (
               <p className="text-left text-sm text-slate-light">
                 No open referral roles right now — check back soon.
@@ -82,7 +74,7 @@ export function ReferralHub() {
             )}
           </div>
 
-          <div id="referral-upload">
+          <div id="referral-upload" className="min-w-0">
             <Reveal>
               <div className="mb-8 flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-card bg-gold text-navy">

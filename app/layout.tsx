@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { BackendGate } from '@/components/portfolio/BackendGate';
+import { QueryProvider } from '@/components/providers/QueryProvider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -9,9 +10,9 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const title = 'Soumya Balamaala — Frontend Engineer';
+const title = 'Soumya Balamaala — Senior Frontend Engineer | Product Engineer | React.js, Next.js & TypeScript';
 const description =
-  'Strategic Frontend Engineer with 4.9 years of expertise in React.js, Next.js & TypeScript, building scalable, production-grade UI architectures. Resolved 100+ critical incidents with zero downtime across fintech platforms, now expanding into Full Stack with Node.js, Express.js & PostgreSQL.';
+  'Product-focused Senior Frontend Engineer with ~5 years of experience in React.js, Next.js, TypeScript and Node.js. Resolved 100+ production incidents with 100% uptime in fintech, and launched a multi-tenant SaaS platform with RBAC and Razorpay billing. Open to Product Engineer roles in the UAE.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://soumyabalamaala.vercel.app'),
@@ -43,7 +44,9 @@ export default function RootLayout({
         <link rel="icon" href="/Portfolio_Logo_-1.png" />
       </head>
       <body className={inter.className}>
-        <BackendGate>{children}</BackendGate>
+        <QueryProvider>
+          <BackendGate>{children}</BackendGate>
+        </QueryProvider>
       </body>
     </html>
   );

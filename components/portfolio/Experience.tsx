@@ -1,134 +1,167 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
-import { Reveal, SectionReveal } from './motion';
-import { useJourneysStore } from '@/lib/stores/journeysStore';
+import { SectionReveal } from './motion';
+import { useTimeline } from '@/lib/query/hooks';
+import type { TimelineEntry } from '@/lib/portfolio-data';
+import { RetryButton } from './RetryButton';
+
+/** "Jun 2025 to Aug 2026" -> "2025 – 2026"; "Jan 2021 to Present" -> "2021 – Present". */
+function yearLabel(duration: string): string {
+  const years = duration.match(/\d{4}/g) ?? [];
+  const start = years[0];
+  if (!start) return duration;
+  const end = /present/i.test(duration) ? 'Present' : years[years.length - 1];
+  return !end || end === start ? start : `${start} – ${end}`;
+}
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+function TimelineCard({ entry }: { entry: TimelineEntry }) {
+  const isWork = entry.type === 'work';
+  const Icon = isWork ? Briefcase : GraduationCap;
+  return (
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2 }}
+      className="rounded-2xl bg-white p-5 text-left border-t-4 border-[#F5D488] shadow-[0_12px_32px_-12px_rgba(41,71,122,0.28)] sm:p-6"
+    >
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FBF0D2] text-[#29477A]">
+          <Icon size={18} aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#29477A]">{entry.title}</h3>
+          <p className="mt-0.5 text-sm font-semibold text-[#4A6493]">{entry.organization}</p>
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-light">
+        {entry.location && (
+          <span className="inline-flex items-center gap-1">
+            <MapPin size={12} aria-hidden="true" /> {entry.location}
+          </span>
+        )}
+        <span>{entry.duration}</span>
+      </div>
+      {entry.bullets.length > 0 && (
+        <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-slate-text marker:text-[#E2B84E]">
+          {entry.bullets.map((b, i) => (
+            <li key={i}>{b}</li>
+          ))}
+        </ul>
+      )}
+    </motion.article>
+  );
+}
 
 export function Experience() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start center', 'end center'],
-  });
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start center', 'end center'] });
   const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
-  const { data: timelineData, status, load } = useJourneysStore();
-  const loading = status === 'idle' || status === 'loading';
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  // Desktop alternates entries left/right, so they slide in from the side;
-  // mobile collapses to a single left-aligned stack, so sliding in from the
-  // side would shift each card out of alignment — rise from the bottom
-  // instead, matching the fixed layout below the md breakpoint.
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+  const { data: timelineData = [], isPending: loading, isError, refetch, isFetching } = useTimeline();
 
   return (
-    <SectionReveal id="experience" className="section-padding bg-white">
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="mb-12 flex items-center justify-center gap-3 md:justify-start">
-            <span className="flex h-10 w-10 items-center justify-center rounded-card bg-gold text-navy">
-              <Briefcase size={20} />
-            </span>
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">
-              My Story
-            </h2>
+    <SectionReveal id="experience" className="section-padding relative overflow-hidden bg-[#EAEFF7]">
+      {/* soft background circle, as in the reference */}
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-[10%] h-96 w-96 rounded-full bg-white/25" />
+
+      <div className="relative mx-auto max-w-5xl">
+        <motion.header
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease }}
+          className="mx-auto mb-14 max-w-2xl text-center"
+        >
+          <h2 className="text-3xl font-extrabold uppercase tracking-wide text-[#29477A] sm:text-4xl">My Story</h2>
+          <span aria-hidden="true" className="mx-auto mt-3 block h-1 w-14 rounded-full bg-[#F5D488]" />
+          <p className="mt-4 text-base leading-relaxed text-[#3A4A66]">
+            From my first React components to production fintech and my own products, the roles that shaped how I build.
+          </p>
+        </motion.header>
+
+        {loading ? (
+          <p className="text-center text-sm text-slate-light">Loading timeline...</p>
+        ) : isError ? (
+          <div className="flex justify-center">
+            <RetryButton message="Couldn't load the timeline right now." onRetry={() => refetch()} retrying={isFetching} />
           </div>
-        </Reveal>
+        ) : timelineData.length === 0 ? (
+          <p className="text-center text-sm text-slate-light">No timeline entries yet.</p>
+        ) : (
+          <ol ref={ref} className="relative pb-10">
+            {/* dashed track: left edge on phones, centre from md */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-6 left-[1.4rem] top-2 border-l-2 border-dashed border-[#8C9DBE] md:left-1/2 md:-translate-x-1/2"
+            />
+            {/* solid progress line that fills as you scroll */}
+            <motion.span
+              aria-hidden="true"
+              style={{ scaleY: lineScale }}
+              className="absolute bottom-6 left-[1.4rem] top-2 w-0.5 origin-top -translate-x-[0.5px] bg-[#29477A] md:left-1/2 md:-translate-x-1/2"
+            />
+            {/* arrow at the end of the track */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-[1.4rem] h-0 w-0 -translate-x-1/2 border-x-[7px] border-t-[10px] border-x-transparent border-t-[#29477A] md:left-1/2"
+            />
 
-        <div ref={ref} className="relative">
-          {loading ? (
-            <p className="text-left text-sm text-slate-light">Loading timeline...</p>
-          ) : timelineData.length === 0 ? (
-            <p className="text-left text-sm text-slate-light">No timeline entries yet.</p>
-          ) : (
-            <>
-          {/* track - desktop only; mobile uses a simple centered stack instead */}
-          <div className="absolute left-1/2 top-2 bottom-2 hidden w-0.5 -translate-x-1/2 bg-slate-100 md:block" />
-          {/* animated progress */}
-          <motion.div
-            style={{ scaleY: lineScale }}
-            className="absolute left-1/2 top-2 bottom-2 hidden w-0.5 origin-top -translate-x-1/2 timeline-line md:block"
-          />
-
-          <ul className="space-y-10">
             {timelineData.map((entry, i) => {
-              const isWork = entry.type === 'work';
-              const Icon = isWork ? Briefcase : GraduationCap;
-              const accent = isWork ? 'bg-navy text-white' : 'bg-sage text-white';
-              const ring = isWork ? 'ring-navy/20' : 'ring-sage/20';
-              const onLeft = i % 2 === 0;
-
+              const cardLeft = i % 2 === 0; // desktop: alternate sides
+              const years = yearLabel(entry.duration);
               return (
-                <li key={`${entry.title}-${i}`} className="relative flex flex-col items-start md:block">
-                  {/* node dot */}
-                  <span
-                    className={`relative z-10 mb-3 flex h-8 w-8 items-center justify-center rounded-full ${accent} ring-4 ${ring} md:absolute md:left-1/2 md:top-1.5 md:mb-0 md:-translate-x-1/2`}
+                // The whole row is observed (small elements are unreliable to observe).
+                // once: false -> the row fades in on entering the viewport and fades
+                // out again on leaving it, scrolling either way.
+                <motion.li
+                  key={`${entry.title}-${i}`}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: false, amount: 0.2 }}
+                  className="relative grid grid-cols-[2.8rem_1fr] gap-x-4 pb-12 last:pb-4 md:grid-cols-[1fr_4rem_1fr] md:items-center md:gap-x-6"
+                >
+                  {/* node on the track */}
+                  <motion.span
+                    aria-hidden="true"
+                    variants={{ hidden: { scale: 0.5, opacity: 0 }, show: { scale: 1, opacity: 1 } }}
+                    transition={{ duration: 0.4, ease }}
+                    className="relative z-10 col-start-1 row-start-1 flex h-11 w-11 items-center justify-center self-start rounded-full border-2 border-[#F5D488] bg-white shadow-[0_0_0_6px_rgba(245,212,136,0.35)] md:col-start-2 md:h-14 md:w-14 md:self-center md:justify-self-center"
                   >
-                    <Icon size={16} />
-                  </span>
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#29477A]" />
+                  </motion.span>
 
+                  {/* years: big text on the opposite side (desktop), label above the card (phones) */}
                   <motion.div
-                    initial={
-                      isDesktop
-                        ? { opacity: 0, x: onLeft ? -30 : 30, y: 10 }
-                        : { opacity: 0, x: 0, y: 30 }
-                    }
-                    whileInView={{ opacity: 1, x: 0, y: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
-                    transition={{ duration: 0.45, ease: 'easeOut' }}
-                    className={`w-full max-w-md md:w-1/2 md:max-w-none ${onLeft ? 'md:pr-10 md:text-left' : 'md:ml-auto md:pl-10'}`}
+                    variants={{ hidden: { opacity: 0, x: cardLeft ? 30 : -30 }, show: { opacity: 1, x: 0 } }}
+                    transition={{ duration: 0.6, ease, delay: 0.1 }}
+                    className={`col-start-2 row-start-1 flex items-center self-center md:row-start-1 ${
+                      cardLeft
+                        ? 'md:col-start-3 md:justify-start md:border-l-2 md:border-dotted md:border-[#E2B84E] md:py-10 md:pl-8'
+                        : 'md:col-start-1 md:justify-end md:border-r-2 md:border-dotted md:border-[#E2B84E] md:py-10 md:pr-8'
+                    }`}
                   >
-                    <motion.div
-                      whileHover={{ y: -3 }}
-                      transition={{ duration: 0.2 }}
-                      className="rounded-card border border-slate-100 bg-white p-5 text-left shadow-card"
-                    >
-                      <span
-                        className={`inline-block rounded-pill px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${isWork ? 'bg-navy/10 text-navy' : 'bg-sage/15 text-sage-dark'
-                          }`}
-                      >
-                        {isWork ? 'Work' : 'Education'}
-                      </span>
-                      <h3 className="mt-2 text-base font-bold text-navy">{entry.title}</h3>
-                      <p className="text-sm font-semibold text-sage-dark">{entry.organization}</p>
-                      {entry.location && (
-                        <p className="mt-0.5 flex items-center justify-start gap-1 text-xs text-slate-light md:justify-end">
-                          <MapPin size={12} /> {entry.location}
-                        </p>
-                      )}
-                      <p className="mt-1 text-xs font-medium text-slate-light">{entry.duration}</p>
-                      <ul
-                        className={`mt-3 space-y-1.5 text-sm text-slate-text list-disc list-inside ${onLeft ? 'md:text-left' : ''
-                          }`}
-                      >
-                        {entry.bullets.map((b, bi) => (
-                          <li key={bi} className="leading-relaxed">
-                            {b}
-                          </li>
-                        ))}
-                      </ul>
-                    </motion.div>
+                    <p className="text-lg font-semibold uppercase tracking-[0.08em] text-[#29477A] sm:text-xl md:text-3xl">
+                      {years}
+                    </p>
                   </motion.div>
-                </li>
+
+                  {/* card */}
+                  <motion.div
+                    variants={{ hidden: { opacity: 0, x: cardLeft ? -40 : 40, y: 10 }, show: { opacity: 1, x: 0, y: 0 } }}
+                    transition={{ duration: 0.6, ease }}
+                    className={`col-start-2 row-start-2 mt-3 min-w-0 md:row-start-1 md:mt-0 ${cardLeft ? 'md:col-start-1' : 'md:col-start-3'}`}
+                  >
+                    <TimelineCard entry={entry} />
+                  </motion.div>
+                </motion.li>
               );
             })}
-          </ul>
-            </>
-          )}
-        </div>
+          </ol>
+        )}
       </div>
     </SectionReveal>
   );

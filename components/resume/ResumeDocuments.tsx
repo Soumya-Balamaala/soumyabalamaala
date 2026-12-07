@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Download, FileText } from 'lucide-react';
 import { ACCODE } from '@/lib/api/shared';
 
@@ -71,8 +71,13 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
   const refs = useRef<Record<Tab, HTMLButtonElement | null>>({ resume: null, letter: null });
   const hasLetter = Boolean(letterNode);
 
-  useEffect(() => {
-    const key = `resume-visit:${segment}`;
+  // Path prefix for download URLs (resume, resume-uae, resume-{slug}-{token}). resume-events takes the bare
+  // segment instead: the "resume-" prefix never matches a resume there (verified in v2.25.1).
+  const urlSegment = segment === 'resume' ? 'resume' : `resume-${segment}`;
+
+  // A view is counted once per session per document (the pages are cached, so the server can't count them).
+  const recordView = useCallback((target: 'resume' | 'cover_letter') => {
+    const key = `resume-visit:${segment}:${target}`;
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, '1');
@@ -82,10 +87,44 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
     fetch(`https://console.devmarvibe.com/api/public/resume-events?accode=${ACCODE}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ segment }),
+      body: JSON.stringify({ segment, target }),
       keepalive: true,
     }).catch(() => {});
   }, [segment]);
+
+  useEffect(() => recordView('resume'), [recordView]);
+
+  // The cover letter counts as viewed when its tab opens, or straight away on wide screens where it sits beside the resume.
+  useEffect(() => {
+    if (!hasLetter) return;
+    if (tab === 'letter' || window.matchMedia('(min-width: 1024px)').matches) recordView('cover_letter');
+  }, [hasLetter, tab, recordView]);
+
+  // Download through the console's download endpoint, which records the download with the visitor's location.
+  // If the console can't produce the PDF, fall back to the browser's Save as PDF.
+  async function download(which: Tab) {
+    const path =
+      which === 'letter'
+        ? `/${urlSegment}/cover-letter/download`
+        : segment === 'resume'
+          ? '/resume/download'
+          : `/${urlSegment}/download`;
+    try {
+      const res = await fetch(path);
+      if (!res.ok || !(res.headers.get('content-type') ?? '').includes('pdf')) throw new Error(String(res.status));
+      const name = /filename="?([^";]+)/.exec(res.headers.get('content-disposition') ?? '')?.[1];
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name ?? (which === 'letter' ? 'Cover_Letter.pdf' : 'Resume.pdf');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch {
+      savePdf(which);
+    }
+  }
 
   function savePdf(which: Tab) {
     const body = document.body;
@@ -118,11 +157,11 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
   return (
     <div className="mx-auto w-full max-w-[210mm] lg:max-w-[calc(420mm+1.5rem)]">
       <div className="no-print flex flex-wrap gap-2 mb-4">
-        <button type="button" onClick={() => savePdf('resume')} className={`${btn} bg-black text-white hover:bg-gray-800`}>
+        <button type="button" onClick={() => download('resume')} className={`${btn} bg-black text-white hover:bg-gray-800`}>
           <Download size={16} /> Download
         </button>
         {hasLetter && (
-          <button type="button" onClick={() => savePdf('letter')} className={`${btn} border border-black text-black bg-white hover:bg-gray-100`}>
+          <button type="button" onClick={() => download('letter')} className={`${btn} border border-black text-black bg-white hover:bg-gray-100`}>
             <FileText size={16} /> Download Cover Letter
           </button>
         )}

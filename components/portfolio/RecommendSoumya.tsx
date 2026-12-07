@@ -10,8 +10,7 @@ import { PenLine, Send, CheckCircle2, Loader2, ImagePlus, X } from 'lucide-react
 import { Reveal, SectionReveal, StaggerContainer, StaggerItem } from './motion';
 import { api } from '@/lib/axios';
 import { getCroppedImageDataUrl } from '@/lib/cropImage';
-import { useJourneysStore } from '@/lib/stores/journeysStore';
-import { usePortfolioProjectsStore } from '@/lib/stores/portfolioProjectsStore';
+import { usePortfolioProjects, useTimeline } from '@/lib/query/hooks';
 
 // Fixed for every submission from this form — not user-editable.
 const ACCODE = 'SOU';
@@ -82,13 +81,8 @@ export function RecommendSoumya() {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [options, setOptions] = useState<TestimonialOptions | null>(null);
 
-  const { data: journeys, load: loadJourneys } = useJourneysStore();
-  const { data: portfolioProjects, load: loadPortfolioProjects } = usePortfolioProjectsStore();
-
-  useEffect(() => {
-    loadJourneys();
-    loadPortfolioProjects();
-  }, [loadJourneys, loadPortfolioProjects]);
+  const { data: journeys = [] } = useTimeline();
+  const { data: portfolioProjects = [] } = usePortfolioProjects();
 
   // Companies Soumya has worked at, in reverse-chronological order, de-duplicated.
   const companyOptions = Array.from(

@@ -53,7 +53,7 @@ export function Navbar() {
           <span className="hidden font-bold text-navy sm:block">Soumya Balamaala</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 xl:flex">
           {links.map((link) => {
             const isRoute = link.href.startsWith('/');
             return (
@@ -82,7 +82,7 @@ export function Navbar() {
 
         <ResumeDialog
           trigger={
-            <button className="hidden rounded-pill bg-navy px-5 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-navy-light hover:shadow-card md:inline-block">
+            <button className="hidden rounded-pill bg-navy px-5 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-navy-light hover:shadow-card xl:inline-block">
               Hire Me
             </button>
           }
@@ -90,7 +90,7 @@ export function Navbar() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="text-navy md:hidden"
+          className="text-navy xl:hidden"
           aria-label="Toggle menu"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
@@ -104,7 +104,7 @@ export function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-white border-t border-slate-100 md:hidden"
+            className="overflow-hidden bg-white border-t border-slate-100 xl:hidden"
           >
             <ul className="flex flex-col px-6 py-4">
               {links.map((link) => {

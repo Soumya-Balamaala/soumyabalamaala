@@ -28,7 +28,7 @@ export default async function ResumeSegmentPage({ params }: Params) {
   const resume = result.data?.resume;
   if (!resume) return <ResumeUnavailable />;
 
-  const letter = resume.type === 'role' ? resume.coverLetter : null;
+  const letter = resume.type === 'role' || resume.type === 'country' ? resume.coverLetter ?? null : null;
 
   return (
     <main className="min-h-screen bg-gray-100 px-3 py-6 sm:px-6">

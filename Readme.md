@@ -10,6 +10,25 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.26.0 — Redesign, resume-based content & DMV Console API update (2026-12-07)
+
+- **Data layer:** TanStack Query with retries and a session cache replaces the zustand stores.
+- **Redesigned sections:** Hero, About, Skills, Experience, Projects (filter chips), Recommendations
+  (spotlight carousel), Contact and Footer, with a full responsiveness pass (320–1920px).
+- **New sections:** My Process, a Referral Network call-to-action, Achievements (journey entries of type
+  `achievement`) and Case Studies. Achievements and Case Studies stay hidden until the console has data.
+- **Content from the resume:** Senior Frontend Engineer | Product Engineer title, About summary,
+  page metadata, footer copy and UAE relocation.
+- **APIs now on `https://console.devmarvibe.com`** (per the SOU API documentation):
+  - Case studies from `/public/case-studies`.
+  - Download CV lists resumes from `/public/resume/downloads`, with cover letters when published.
+  - New: page banner carousel (`/public/page-banners`, Home), policy pages at `/policies/{privacy|terms|payment}`
+    with footer links (`/public/policies`), and a visitor counter (`/visitors/count`). Each hides when empty.
+- **Visit tracking:** one visit per page; sections no longer record visits as they scroll into view.
+- **Resume links:** cover-letter views are recorded (`target: cover_letter`), country resumes show their cover
+  letter, and Download / Download Cover Letter go through the console's download endpoints so each download is
+  recorded (falls back to Save as PDF if the console can't generate the PDF).
+
 ### v2.25.1 — Resume view tracking & header separators (2026-11-24)
 
 - Role and country resume visits are now recorded against their own

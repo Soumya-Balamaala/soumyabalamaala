@@ -5,7 +5,7 @@ import path from 'path';
 export const runtime = 'nodejs';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = 'Soumya Balamaala — Frontend Engineer';
+export const alt = 'Soumya Balamaala — Senior Frontend Engineer | Product Engineer';
 
 export default async function OpengraphImage() {
   const imageData = fs.readFileSync(path.join(process.cwd(), 'public', 'Soumya.png'));

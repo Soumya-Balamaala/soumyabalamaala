@@ -1,35 +1,27 @@
-import { ACCODE, getJson, postJson } from './shared';
+import { ACCODE, getJson } from './shared';
 
+/** One entry of GET /public/resume/downloads: the primary resume and published country resumes. */
 export interface Resume {
-  id: number;
-  resumeType: string;
-  label?: string;
-  // The live API returns the file path under `resume`, not `fileUrl`.
-  resume?: string;
-  downloadFileName?: string;
-  [key: string]: unknown;
+  type: 'primary' | 'country' | string;
+  label: string;
+  countryCode: string | null;
+  slug: string;
+  url: string;
+  downloadUrl: string;
+  coverLetterDownloadUrl: string | null;
 }
 
-export async function fetchResumes(accountType: string = 'personal'): Promise<Resume[]> {
-  const result = await getJson<{ data: Resume[] }>(
-    `/api/public/resumes?accode=${ACCODE}&accountType=${encodeURIComponent(accountType)}`
-  );
-  return Array.isArray(result?.data) ? result.data : [];
+interface DownloadsResponse {
+  resumes?: Resume[];
+  data?: { resumes?: Resume[] };
 }
 
-export interface ResumeDownloadPayload {
-  resumeType: string;
-  resumeId: number;
-  contextType: string;
-  city?: string;
-  state?: string;
-  country?: string;
-}
-
-// The documented payload nests city/state/country/contextType under a
-// `downloadedBy` object — the live API rejects that shape with
-// "downloadedBy: Required" regardless of content. Confirmed by testing
-// against the deployed backend that these fields must be flat, top-level.
-export async function trackResumeDownload(payload: ResumeDownloadPayload): Promise<void> {
-  await postJson('/api/resume-downloads', { accode: ACCODE, ...payload });
+/**
+ * Resumes for the Download Resume dialog. The download URLs record each download
+ * (with the visitor's location) on the server, so no separate tracking call is needed.
+ */
+export async function fetchResumes(): Promise<Resume[]> {
+  const result = await getJson<DownloadsResponse>(`/api/public/resume/downloads?accode=${ACCODE}`);
+  const list = result?.data?.resumes ?? result?.resumes;
+  return Array.isArray(list) ? list.filter((r) => r.downloadUrl) : [];
 }

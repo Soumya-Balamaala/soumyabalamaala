@@ -2,7 +2,12 @@ import { Navbar } from '@/components/portfolio/Navbar';
 import { VisitorTracker } from '@/components/portfolio/VisitorTracker';
 import { HashScrollHandler } from '@/components/portfolio/HashScrollHandler';
 import { Hero } from '@/components/portfolio/Hero';
+import { PageBanner } from '@/components/portfolio/PageBanner';
 import { About } from '@/components/portfolio/About';
+import { Process } from '@/components/portfolio/Process';
+import { ReferralCTA } from '@/components/portfolio/ReferralCTA';
+import { Achievements } from '@/components/portfolio/Achievements';
+import { CaseStudies } from '@/components/portfolio/CaseStudies';
 import { Skills } from '@/components/portfolio/Skills';
 import { Experience } from '@/components/portfolio/Experience';
 import { Projects } from '@/components/portfolio/Projects';
@@ -18,10 +23,15 @@ export default function Home() {
       <HashScrollHandler />
       <Navbar />
       <Hero />
+      <PageBanner page="Home" />
       <About />
+      <Process />
       <Skills />
       <Experience />
+      <Achievements />
+      <ReferralCTA />
       <Projects />
+      <CaseStudies />
       <Recommendations />
       <Contact />
       <Footer />
