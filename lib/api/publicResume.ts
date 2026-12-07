@@ -150,3 +150,17 @@ export async function fetchResumeBySegment(segment: string) {
     isCountry ? { next: { revalidate: 300 } } : { cache: 'no-store' }
   );
 }
+
+const filled = (v: unknown) => typeof v === 'string' && v.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim() !== '';
+
+/** True when at least one section has something to show (text, a list item or an entry with a filled field). */
+export function hasResumeContent(resume?: PublicResume | null): boolean {
+  return (resume?.sections ?? []).some((s) => {
+    const c = s.content ?? {};
+    if (filled(c.html)) return true;
+    if ((c.items ?? []).some(filled)) return true;
+    return (c.entries ?? []).some((e) =>
+      Object.entries(e).some(([k, v]) => k !== 'key' && k !== 'link' && filled(v)),
+    );
+  });
+}

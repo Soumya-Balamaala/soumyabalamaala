@@ -4,7 +4,7 @@ import { CoverLetterView } from '@/components/resume/CoverLetterView';
 import { ResumeDocuments } from '@/components/resume/ResumeDocuments';
 import { ResumeUnavailable } from '@/components/resume/ResumeUnavailable';
 import { ResumeView } from '@/components/resume/ResumeView';
-import { fetchResumeBySegment } from '@/lib/api/publicResume';
+import { fetchResumeBySegment, hasResumeContent } from '@/lib/api/publicResume';
 
 type Params = { params: Promise<{ segment: string }> };
 
@@ -27,6 +27,7 @@ export default async function ResumeSegmentPage({ params }: Params) {
   }
   const resume = result.data?.resume;
   if (!resume) return <ResumeUnavailable />;
+  if (!hasResumeContent(resume)) notFound();
 
   const letter = resume.type === 'role' || resume.type === 'country' ? resume.coverLetter ?? null : null;
 

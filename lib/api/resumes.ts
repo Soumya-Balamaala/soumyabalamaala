@@ -1,4 +1,5 @@
 import { ACCODE, getJson } from './shared';
+import { hasResumeContent, type PublicResume } from './publicResume';
 
 /** One entry of GET /public/resume/downloads: the primary resume and published country resumes. */
 export interface Resume {
@@ -23,5 +24,21 @@ interface DownloadsResponse {
 export async function fetchResumes(): Promise<Resume[]> {
   const result = await getJson<DownloadsResponse>(`/api/public/resume/downloads?accode=${ACCODE}`);
   const list = result?.data?.resumes ?? result?.resumes;
-  return Array.isArray(list) ? list.filter((r) => r.downloadUrl) : [];
+  const resumes = Array.isArray(list) ? list.filter((r) => r.downloadUrl) : [];
+  // Leave out resumes with nothing filled in yet (e.g. a blank general resume).
+  const checks = await Promise.all(
+    resumes.map(async (r) => {
+      try {
+        const path = r.type === 'primary'
+          ? `/api/public/resume?accode=${ACCODE}`
+          : `/api/public/resume/${encodeURIComponent(r.slug)}?accode=${ACCODE}`;
+        const json = await getJson<{ data?: Record<string, PublicResume>; primary?: PublicResume; resume?: PublicResume }>(path);
+        const body = (json?.data ?? json) as { primary?: PublicResume; resume?: PublicResume };
+        return hasResumeContent(r.type === 'primary' ? body.primary : body.resume);
+      } catch {
+        return true; // Can't tell: keep it listed.
+      }
+    }),
+  );
+  return resumes.filter((_, i) => checks[i]);
 }

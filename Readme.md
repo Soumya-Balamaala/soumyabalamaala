@@ -10,6 +10,11 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.27.1 — Project links on resumes, empty resumes hidden (2026-12-07)
+
+- Projects and experience entries with a link show it on its own line ("Link: rowthfarms.com"), clickable and visible in the PDF.
+- Resumes with nothing filled in are hidden: left out of the Download CV dialog, `/resume` redirects to the first country version (or shows not found), and empty country/role links show not found.
+
 ### v2.27.0 — Resume & cover letter follow the console layout (2026-12-07)
 
 - Resume header: name/details alignment and photo position (left, right or top) from the console, plus the job title under the name.

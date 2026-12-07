@@ -97,6 +97,14 @@ function Timeline({ entries, heading, lay }: { entries: TimelineEntry[]; heading
             {i === 0 && lay.columns === 1 && <SectionTitle title={heading} />}
             <EntryHead title={title} link={e.link} dates={dateLine(e, lay.showDuration)} datesBelow={lay.datesBelow} centered={lay.align !== 'left'} />
             {meta && <p className="text-[10pt] font-semibold text-gray-800">{meta}</p>}
+            {e.link?.trim() && (
+              <p className="text-[10pt] text-gray-800 break-words [overflow-wrap:anywhere]">
+                <span className="font-semibold">Link: </span>
+                <a href={/^https?:\/\//i.test(e.link) ? e.link : `https://${e.link}`} target="_blank" rel="noopener noreferrer" className="underline">
+                  {e.link.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}
+                </a>
+              </p>
+            )}
             {e.description && <div className="resume-html text-[10pt] text-gray-800 mt-0.5" dangerouslySetInnerHTML={{ __html: e.description }} />}
           </div>
         );

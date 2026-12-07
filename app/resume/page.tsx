@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ResumeDocuments } from '@/components/resume/ResumeDocuments';
 import { ResumeUnavailable } from '@/components/resume/ResumeUnavailable';
 import { ResumeView } from '@/components/resume/ResumeView';
-import { fetchPrimaryResume } from '@/lib/api/publicResume';
+import { notFound, redirect } from 'next/navigation';
+import { fetchPrimaryResume, hasResumeContent } from '@/lib/api/publicResume';
 
 export const revalidate = 300;
 
@@ -11,6 +12,11 @@ export default async function ResumePage() {
   if (!result.ok || !result.data?.primary) return <ResumeUnavailable />;
 
   const countries = result.data.countries ?? [];
+  // A blank general resume is hidden: go to the first country version, or show not found.
+  if (!hasResumeContent(result.data.primary)) {
+    if (countries[0]) redirect(`/resume-${countries[0].slug}`);
+    notFound();
+  }
 
   return (
     <main className="min-h-screen bg-gray-100 px-3 py-6 sm:px-6">
