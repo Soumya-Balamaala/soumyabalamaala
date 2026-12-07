@@ -97,6 +97,8 @@ export interface CoverLetter {
   candidateTitle?: string;
   candidateLocation?: string;
   headerNote?: string;
+  /** YYYY-MM-DD set by the owner; blank = today. */
+  letterDate?: string;
   closing?: string;
   keySkills?: string[];
   subject?: string;
@@ -137,17 +139,15 @@ async function load<T>(path: string, init: RequestInit): Promise<FetchResult<T>>
 export function fetchPrimaryResume() {
   return load<{ version?: number; primary: PublicResume; countries?: CountryLink[] }>(
     `/api/public/resume?accode=${ACCODE}`,
-    { next: { revalidate: 300 } }
+    { cache: 'no-store' }
   );
 }
 
-// Type is unknown before the response: slugs listed as countries are cached, anything else is treated as a private role link.
+// Never cached: country and role resumes show the console's latest published content on every visit.
 export async function fetchResumeBySegment(segment: string) {
-  const primary = await fetchPrimaryResume();
-  const isCountry = primary.ok && (primary.data.countries ?? []).some((c) => c.slug === segment);
   return load<{ version?: number; resume: PublicResume }>(
     `/api/public/resume/${encodeURIComponent(segment)}?accode=${ACCODE}`,
-    isCountry ? { next: { revalidate: 300 } } : { cache: 'no-store' }
+    { cache: 'no-store' }
   );
 }
 

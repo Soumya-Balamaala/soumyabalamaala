@@ -10,6 +10,11 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.28.0 — Cover letter date, resume changes show at once (2026-12-08)
+
+- The cover letter shows the date set in the console (Letter date); without one it shows today, as the console does. It used the last-saved date before.
+- Resumes and cover letters are fetched fresh on every visit (no 5-minute cache), so a change published in the console shows on the next page load.
+
 ### v2.27.4 — A4 sheets for resume and cover letter (2026-12-07)
 
 - The cover letter is shown and downloaded as one A4 sheet, shrinking the text only if needed; it no longer stretches to the resume's height.

@@ -12,7 +12,8 @@ const TEXT_ALIGN: Record<Align, string> = { left: 'text-left', center: 'text-cen
  */
 export function CoverLetterView({ letter, fallbackName }: { letter: CoverLetter; fallbackName?: string }) {
   const name = letter.candidateName?.trim() || fallbackName?.trim() || '';
-  const parsed = letter.updatedAt ? new Date(letter.updatedAt) : new Date();
+  // The date the owner set on the letter; without one, the console shows today's date, so do the same.
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(letter.letterDate ?? '') ? new Date(`${letter.letterDate}T12:00:00`) : new Date();
   const date = (Number.isNaN(parsed.getTime()) ? new Date() : parsed).toLocaleDateString('en-GB', {
     day: '2-digit',
     month: 'long',

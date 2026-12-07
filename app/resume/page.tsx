@@ -5,7 +5,8 @@ import { ResumeView } from '@/components/resume/ResumeView';
 import { notFound, redirect } from 'next/navigation';
 import { fetchPrimaryResume, hasResumeContent } from '@/lib/api/publicResume';
 
-export const revalidate = 300;
+// Always fresh: resume edits in the console show on the next visit.
+export const dynamic = "force-dynamic";
 
 export default async function ResumePage() {
   const result = await fetchPrimaryResume();
