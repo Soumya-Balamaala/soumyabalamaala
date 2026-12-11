@@ -1,65 +1,82 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { User, Globe2, Plane, FileCheck, Zap } from 'lucide-react';
+import Image from 'next/image';
+import { Globe2, Plane, FileCheck, Zap, CheckCircle2 } from 'lucide-react';
 import { Reveal, SectionReveal, StaggerContainer, StaggerItem } from './motion';
 import { aboutInfo } from '@/lib/portfolio-data';
+import { SectionHeader } from './SectionHeader';
 
 const icons = [Globe2, Plane, FileCheck, Zap];
 
-const summary = [
-  "Product-focused Software Engineer with approximately 5 years of experience in React.js, Next.js, TypeScript, Node.js, and full-stack development. I specialise in end-to-end product development, SaaS platforms, API integration, WCAG accessibility, and AI-assisted development, and I am currently looking for a Product Engineer role in the UAE to build scalable, innovative, and user-centric digital products.",
-  "At M2P Fintech, I maintained 100% uptime for critical fintech modules (VKYC, DKYC, OCAC) by resolving 100+ high-priority production incidents and delivering 20+ change requests on time. I independently launched DMV Console, a multi-tenant SaaS platform with RBAC, Razorpay billing, and REST APIs, in 4 months, and built Rowth Farms, an e-commerce storefront using SSG/ISR. Earlier, I built Dost AI at Solaiera.ai and delivered SPAs and admin platforms at Kapil Technologies, VMax, and Talentkind.",
+const intro =
+  "I'm a product-focused software engineer with about five years of experience in React.js, Next.js, TypeScript and Node.js. I like owning a feature end to end, from the first wireframe to the production dashboard, and I'm now looking for a Product Engineer role in the UAE.";
+
+const highlights = [
+  'Kept critical fintech modules (VKYC, DKYC, OCAC) at 100% uptime at M2P Fintech, resolving 100+ high-priority incidents and delivering 20+ change requests on time.',
+  'Launched DMV Console on my own in 4 months: a multi-tenant SaaS platform with RBAC, Razorpay billing and public REST APIs.',
+  'Built Rowth Farms, an SSG/ISR storefront, plus Dost AI at Solaiera.ai and SPAs and admin platforms at Kapil Technologies, VMax and Talentkind.',
+  'Care about accessibility (WCAG), performance and clean, reusable component systems, and use AI tools to ship faster.',
 ];
 
 export function About() {
   return (
     <SectionReveal id="about" className="section-padding bg-white">
-      {/* Reference layout: text on the left, a 2×2 grid of square tiles on the right */}
+      {/* Text on the left; portrait, name, title and quick facts on the right */}
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="min-w-0">
-          <Reveal>
-            <div className="mb-6 flex items-center justify-center gap-3 lg:justify-start">
-              <span className="flex h-10 w-10 items-center justify-center rounded-card bg-navy text-white">
-                <User size={20} />
-              </span>
-              <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">About Me</h2>
-            </div>
-          </Reveal>
+          <SectionHeader eyebrow="About me" title="An engineer who thinks like a product owner" align="left" />
 
           <Reveal delay={0.1}>
-            <div className="space-y-4 text-center text-base leading-relaxed text-slate-text sm:text-lg lg:text-left">
-              {summary.map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
+            <p className="text-center text-base leading-relaxed text-slate-text sm:text-lg lg:text-left">{intro}</p>
+            <ul className="mt-6 space-y-3">
+              {highlights.map((h) => (
+                <li key={h} className="flex gap-3 text-left text-[15px] leading-relaxed text-slate-text">
+                  <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-sage" aria-hidden="true" />
+                  <span>{h}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </Reveal>
         </div>
 
-        <StaggerContainer className="mx-auto grid w-full max-w-md grid-cols-2 gap-3 sm:max-w-lg sm:gap-4 lg:max-w-none" staggerDelay={0.1}>
-          {aboutInfo.map((info, i) => {
-            const Icon = icons[i] ?? Globe2;
-            return (
-              <StaggerItem key={info.label} className="min-w-0">
-                <motion.div
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex aspect-square h-full flex-col items-center justify-center gap-3 rounded-card border border-slate-100 bg-sage-light/30 p-3 text-center shadow-card sm:gap-4 sm:p-6"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-sage-dark shadow-sm sm:h-16 sm:w-16">
-                    <Icon className="h-5 w-5 sm:h-7 sm:w-7" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-light sm:text-xs">
-                      {info.label}
-                    </p>
-                    <p className="mt-1 break-words text-sm font-bold leading-snug text-navy sm:text-base">{info.value}</p>
+        {/* Portrait with name and title, and the quick facts recruiters look for */}
+        <Reveal delay={0.1} className="mx-auto w-full max-w-md lg:max-w-none">
+          <figure className="relative mx-auto max-w-sm">
+            <span aria-hidden="true" className="absolute -right-4 -top-4 h-full w-full rounded-[2rem] border-2 border-gold" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#EEF1F7] shadow-card">
+              <Image
+                src="/Soumya.png"
+                alt="Soumya Balamaala"
+                fill
+                sizes="(min-width: 1024px) 384px, 90vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <figcaption className="relative -mt-10 mx-6 rounded-2xl bg-white px-5 py-4 text-center shadow-card">
+              <p className="text-lg font-extrabold text-navy">Soumya Balamaala</p>
+              <p className="text-sm text-slate-text">Senior Frontend Engineer | Product Engineer</p>
+            </figcaption>
+          </figure>
+
+          <StaggerContainer className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-3" staggerDelay={0.08}>
+            {aboutInfo.map((info, i) => {
+              const Icon = icons[i] ?? Globe2;
+              return (
+                <StaggerItem key={info.label} className="min-w-0">
+                  <div className="flex h-full items-center gap-3 rounded-2xl border border-slate-100 bg-sage-light/30 p-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sage-dark shadow-sm">
+                      <Icon size={16} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-light">{info.label}</p>
+                      <p className="break-words text-sm font-bold leading-snug text-navy">{info.value}</p>
+                    </div>
                   </div>
-                </motion.div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
+        </Reveal>
       </div>
     </SectionReveal>
   );

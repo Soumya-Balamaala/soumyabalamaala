@@ -1,13 +1,19 @@
+'use client';
+
+import { useState } from 'react';
 import { Quote, Linkedin } from 'lucide-react';
 import { Testimonial } from '@/lib/api/testimonials';
 import { labelize, resolveApiUrl } from '@/lib/utils';
 
-export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
+/** clamp: show the first lines of long recommendations with a Read more toggle (homepage). */
+export function TestimonialCard({ testimonial, clamp = false }: { testimonial: Testimonial; clamp?: boolean }) {
+  const [open, setOpen] = useState(false);
   const { authorName, authorTitle, authorCompany, authorAvatarUrl, authorLinkedInUrl, relationshipType, subjectLabel, content, initials } =
     testimonial;
+  const long = clamp && content.length > 260;
 
   return (
-    <div className="relative flex h-full min-w-0 flex-col rounded-card border border-slate-100 bg-white p-6 text-left shadow-card">
+    <div className="relative flex h-full min-w-0 flex-col rounded-2xl border border-slate-100 bg-white p-6 text-left shadow-card transition-shadow hover:shadow-card-hover">
       {authorLinkedInUrl && (
         <a
           href={authorLinkedInUrl}
@@ -20,7 +26,19 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         </a>
       )}
       <Quote size={22} className="mb-3 text-gold" />
-      <p className="flex-1 break-words text-sm leading-relaxed text-slate-text">&ldquo;{content}&rdquo;</p>
+      <div className="flex-1">
+        <p className={`break-words text-sm leading-relaxed text-slate-text ${long && !open ? 'line-clamp-6' : ''}`}>&ldquo;{content}&rdquo;</p>
+        {long && (
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            className="mt-2 text-sm font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4"
+          >
+            {open ? 'Show less' : 'Read more'}
+          </button>
+        )}
+      </div>
 
       {subjectLabel && (
         <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-sage-dark">{subjectLabel}</p>

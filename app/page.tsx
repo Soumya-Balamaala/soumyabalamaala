@@ -4,7 +4,8 @@ import { HashScrollHandler } from '@/components/portfolio/HashScrollHandler';
 import { Hero } from '@/components/portfolio/Hero';
 import { PageBanner } from '@/components/portfolio/PageBanner';
 import { About } from '@/components/portfolio/About';
-import { Process } from '@/components/portfolio/Process';
+import { FeaturedWork } from '@/components/portfolio/FeaturedWork';
+import { FinalCTA } from '@/components/portfolio/FinalCTA';
 import { ReferralCTA } from '@/components/portfolio/ReferralCTA';
 import { Achievements } from '@/components/portfolio/Achievements';
 import { CaseStudies } from '@/components/portfolio/CaseStudies';
@@ -23,16 +24,18 @@ export default function Home() {
       <HashScrollHandler />
       <Navbar />
       <Hero />
-      <PageBanner page="Home" />
-      <About />
-      <Process />
-      <Skills />
-      <Experience />
-      <Achievements />
-      <ReferralCTA />
+      {/* Best work first, then supporting detail, social proof, and one final call to action. */}
+      <FeaturedWork />
       <Projects />
       <CaseStudies />
+      <About />
+      <Experience />
+      <Skills />
+      <Achievements />
+      <PageBanner page="Home" />
       <Recommendations />
+      <ReferralCTA />
+      <FinalCTA />
       <Contact />
       <Footer />
     </main>

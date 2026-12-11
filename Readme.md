@@ -15,6 +15,19 @@ Live site: https://soumyabalamaala.vercel.app
 - The cover letter shows the date set in the console (Letter date); without one it shows today, as the console does. It used the last-saved date before.
 - Resumes and cover letters are fetched fresh on every visit (no 5-minute cache), so a change published in the console shows on the next page load.
 
+### v2.28.0 — Homepage redesign following portfolio-homepage anatomy (2026-12-11)
+
+- **Order:** sticky navbar → hero → selected work → more projects → case studies → about → experience → skills → achievements → recommendations → referral network → final call to action → contact → footer. "My Process" is no longer on the homepage.
+- **Navbar:** Work, About, Experience, Testimonials, Referral Hub, Contact, with a primary **Resume** button.
+- **Hero:** value statement H1, short supporting paragraph, See my work / Resume buttons, three proof numbers, and the DMV Console screenshot (Rowth Farms behind it) as the visual; photo, name and title in a badge.
+- **Selected work:** DMV Console, Rowth Farms and this portfolio in alternating rows with screenshots (`public/work/`), [action] + [impact] headlines, stack and live links. A "Read the case study" button appears when a matching case study is published (matched by DevMarVibe/DMV, Rowth or portfolio in the title, client or link).
+- **More projects:** the remaining console projects as compact cards.
+- **About:** "An engineer who thinks like a product owner", short intro, four highlights, portrait with name and title, quick-fact cards.
+- **Skills:** a Core stack band and one icon card per category; the scrolling ribbons and letter badges are gone.
+- **Recommendations:** up to five scannable cards with Read more for long ones, and a link to all recommendations.
+- **Final call to action:** "Hiring a frontend or product engineer?" with Email me, View resume and Send a message. The footer now also links your email.
+- One shared section heading style across Work, Projects, About, Skills and Recommendations.
+
 ### v2.27.4 — A4 sheets for resume and cover letter (2026-12-07)
 
 - The cover letter is shown and downloaded as one A4 sheet, shrinking the text only if needed; it no longer stretches to the resume's height.

@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Linkedin, Github, Globe, Heart, ArrowUp } from 'lucide-react';
+import { Linkedin, Github, Globe, Heart, ArrowUp, Mail } from 'lucide-react';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import { Reveal } from './motion';
@@ -13,7 +13,7 @@ const quickLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'My Story', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Work', href: '#work' },
   { label: 'Referral Hub', href: '/referral-hub' },
   { label: 'Contact', href: '#contact' },
   { label: 'Report a Vulnerability', href: '/report-vulnerability' },
@@ -23,6 +23,7 @@ const socials = [
   { icon: Linkedin, href: contactInfo.linkedin, label: 'LinkedIn' },
   { icon: Github, href: contactInfo.github, label: 'GitHub' },
   { icon: Globe, href: contactInfo.portfolio, label: 'Portfolio' },
+  { icon: Mail, href: `mailto:${contactInfo.email}`, label: 'Email' },
 ];
 
 export function Footer() {

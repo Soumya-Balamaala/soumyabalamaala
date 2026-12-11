@@ -8,11 +8,10 @@ import Link from 'next/link';
 import { ResumeDialog } from './ResumeDialog';
 
 const links = [
+  { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'My Story', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Recommendations', href: '#recommendations' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Testimonials', href: '#recommendations' },
   { label: 'Referral Hub', href: '/referral-hub' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -83,7 +82,7 @@ export function Navbar() {
         <ResumeDialog
           trigger={
             <button className="hidden rounded-pill bg-navy px-5 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-navy-light hover:shadow-card xl:inline-block">
-              Hire Me
+              Resume
             </button>
           }
         />
@@ -139,7 +138,7 @@ export function Navbar() {
                   }}
                   className="mt-2 block w-full rounded-pill bg-navy px-5 py-2 text-center font-semibold text-white"
                 >
-                  Hire Me
+                  Resume
                 </button>
               </li>
             </ul>
