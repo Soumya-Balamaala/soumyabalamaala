@@ -10,6 +10,13 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.28.2 — Resume and cover letter as separate tabs, View Portfolio button (2026-12-11)
+
+- Resume pages show the resume and cover letter one at a time behind Resume / Cover Letter tabs on every screen size, instead of side by side on wide screens.
+- New View Portfolio button next to the download buttons, back to the homepage.
+- A cover-letter view is recorded when its tab is opened.
+- Downloads unchanged: resume 2 A4 pages, cover letter 1.
+
 ### v2.28.1 — Hero fits the screen, About facts grid, 3 recommendations (2026-12-11)
 
 - Hero is more compact so the See my work and Resume buttons stay on screen on laptops and zoomed browsers; the 5 yrs / 100+ / 4 mo numbers sit under the screenshots.

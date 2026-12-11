@@ -1,11 +1,15 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Download, FileText } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, Download, FileText } from 'lucide-react';
 import { ACCODE } from '@/lib/api/shared';
 import { ResumePages } from './ResumePages';
 
 type Tab = 'resume' | 'letter';
+
+// The inactive document stays laid out (so its A4 pages can be measured) but is hidden and takes no space. Print shows it again.
+const OFF = 'invisible absolute inset-x-0 top-0 h-0 overflow-hidden print:visible print:static print:h-auto print:overflow-visible';
 
 // A4 (210 x 297mm) minus the 10mm @page margins in globals.css.
 const CONTENT_W_MM = 190;
@@ -95,10 +99,10 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
 
   useEffect(() => recordView('resume'), [recordView]);
 
-  // The cover letter counts as viewed when its tab opens, or straight away on wide screens where it sits beside the resume.
+  // The cover letter counts as viewed when its tab opens.
   useEffect(() => {
     if (!hasLetter) return;
-    if (tab === 'letter' || window.matchMedia('(min-width: 1024px)').matches) recordView('cover_letter');
+    if (tab === 'letter') recordView('cover_letter');
   }, [hasLetter, tab, recordView]);
 
   // Download through the console's download endpoint, which records the download with the visitor's location.
@@ -156,7 +160,7 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
   const btn = 'inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors';
 
   return (
-    <div className="mx-auto w-full max-w-[210mm] lg:max-w-[calc(420mm+1.5rem)]">
+    <div className="mx-auto w-full max-w-[210mm]">
       <div className="no-print flex flex-wrap gap-2 mb-4">
         <button type="button" onClick={() => download('resume')} className={`${btn} bg-black text-white hover:bg-gray-800`}>
           <Download size={16} /> Download Resume
@@ -166,10 +170,13 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
             <FileText size={16} /> Download Cover Letter
           </button>
         )}
+        <Link href="/" className={`${btn} ml-auto border border-gray-300 bg-white text-gray-800 hover:bg-gray-100`}>
+          <ArrowLeft size={16} aria-hidden="true" /> View Portfolio
+        </Link>
       </div>
 
       {hasLetter && (
-        <div role="tablist" aria-label="Documents" onKeyDown={onKeyDown} className="no-print lg:hidden flex gap-1 mb-4 rounded-lg bg-gray-200 p-1">
+        <div role="tablist" aria-label="Documents" onKeyDown={onKeyDown} className="no-print flex gap-1 mb-4 rounded-lg bg-gray-200 p-1">
           {(['resume', 'letter'] as const).map((t) => (
             <button
               key={t}
@@ -190,12 +197,12 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
         </div>
       )}
 
-      <div className={hasLetter ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-start print:block' : ''}>
-        <div id="panel-resume" role={hasLetter ? 'tabpanel' : undefined} aria-labelledby={hasLetter ? 'tab-resume' : undefined} className={`min-w-0 ${hasLetter && tab !== 'resume' ? 'hidden lg:block' : ''}`}>
+      <div className="relative">
+        <div id="panel-resume" role={hasLetter ? 'tabpanel' : undefined} aria-labelledby={hasLetter ? 'tab-resume' : undefined} inert={hasLetter && tab !== 'resume' ? true : undefined} className={`min-w-0 ${hasLetter && tab !== 'resume' ? OFF : ''}`}>
           <ResumePages>{resumeNode}</ResumePages>
         </div>
         {hasLetter && (
-          <div id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" className={`min-w-0 ${tab !== 'letter' ? 'hidden lg:block' : ''}`}>
+          <div id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" inert={tab !== 'letter' ? true : undefined} className={`min-w-0 ${tab !== 'letter' ? OFF : ''}`}>
             <ResumePages maxPages={1}>{letterNode}</ResumePages>
           </div>
         )}
