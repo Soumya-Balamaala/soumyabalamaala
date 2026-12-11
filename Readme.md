@@ -10,6 +10,13 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.28.1 — Hero fits the screen, About facts grid, 3 recommendations (2026-12-11)
+
+- Hero is more compact so the See my work and Resume buttons stay on screen on laptops and zoomed browsers; the 5 yrs / 100+ / 4 mo numbers sit under the screenshots.
+- About: the four quick facts (nationality, relocation, visa, notice period) are a full-width grid of cards, 4 across on desktop and 2 x 2 on phones.
+- Homepage shows 3 recommendations, with a link to all of them.
+- The "This portfolio" screenshot in Selected work now shows the current design.
+
 ### v2.28.0 — Cover letter date, resume changes show at once (2026-12-08)
 
 - The cover letter shows the date set in the console (Letter date); without one it shows today, as the console does. It used the last-saved date before.

@@ -39,7 +39,7 @@ export function About() {
           </Reveal>
         </div>
 
-        {/* Portrait with name and title, and the quick facts recruiters look for */}
+        {/* Portrait with name and title */}
         <Reveal delay={0.1} className="mx-auto w-full max-w-md lg:max-w-none">
           <figure className="relative mx-auto max-w-sm">
             <span aria-hidden="true" className="absolute -right-4 -top-4 h-full w-full rounded-[2rem] border-2 border-gold" />
@@ -58,26 +58,26 @@ export function About() {
             </figcaption>
           </figure>
 
-          <StaggerContainer className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-3" staggerDelay={0.08}>
-            {aboutInfo.map((info, i) => {
-              const Icon = icons[i] ?? Globe2;
-              return (
-                <StaggerItem key={info.label} className="min-w-0">
-                  <div className="flex h-full items-center gap-3 rounded-2xl border border-slate-100 bg-sage-light/30 p-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sage-dark shadow-sm">
-                      <Icon size={16} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-light">{info.label}</p>
-                      <p className="break-words text-sm font-bold leading-snug text-navy">{info.value}</p>
-                    </div>
-                  </div>
-                </StaggerItem>
-              );
-            })}
-          </StaggerContainer>
         </Reveal>
       </div>
+
+      {/* Quick facts recruiters look for: four cards in a grid (2 x 2 on phones, 4 across on desktop) */}
+      <StaggerContainer className="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6" staggerDelay={0.08}>
+        {aboutInfo.map((info, i) => {
+          const Icon = icons[i] ?? Globe2;
+          return (
+            <StaggerItem key={info.label} className="min-w-0">
+              <div className="flex h-full flex-col items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover sm:p-6">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/25 text-navy">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-light">{info.label}</p>
+                <p className="break-words text-base font-bold leading-snug text-navy sm:text-lg">{info.value}</p>
+              </div>
+            </StaggerItem>
+          );
+        })}
+      </StaggerContainer>
     </SectionReveal>
   );
 }

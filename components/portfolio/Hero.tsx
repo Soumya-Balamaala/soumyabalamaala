@@ -11,6 +11,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.5, ease: 'easeOut' as const, delay },
 });
 
+
 const proof = [
   { value: '5 yrs', label: 'shipping React products' },
   { value: '100+', label: 'production incidents resolved' },
@@ -23,7 +24,7 @@ const proof = [
  */
 export function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden bg-[#EEF1F7] pb-16 pt-28 lg:pb-24 lg:pt-36">
+    <section id="hero" className="relative overflow-hidden bg-[#EEF1F7] pb-14 pt-24 lg:pb-16 lg:pt-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <span className="absolute -right-24 top-20 h-80 w-80 rounded-full bg-[#F5D488]/30 blur-3xl" />
         <span className="absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-[#29477A]/10 blur-3xl" />
@@ -42,24 +43,24 @@ export function Hero() {
 
           <motion.h1
             {...fadeUp(0.08)}
-            className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1B2F52] sm:text-5xl xl:text-[3.5rem]"
+            className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1B2F52] sm:text-5xl lg:text-[2.75rem] xl:text-5xl"
           >
             I build fast, accessible{' '}
             <span className="bg-[linear-gradient(transparent_62%,#F5D488_62%,#F5D488_92%,transparent_92%)] px-1">React &amp; Next.js</span>{' '}
             products people enjoy using.
           </motion.h1>
 
-          <motion.p {...fadeUp(0.16)} className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#3A4A66] lg:mx-0">
+          <motion.p {...fadeUp(0.16)} className="mx-auto mt-4 max-w-xl text-base leading-relaxed sm:text-lg text-[#3A4A66] lg:mx-0">
             React.js, Next.js &amp; TypeScript specialist with about five years across fintech, SaaS and e-commerce. I
             take products from idea to production, from KYC modules running at 100% uptime to a multi-tenant SaaS
             platform I launched on my own.
           </motion.p>
 
-          <motion.p {...fadeUp(0.2)} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#29477A]">
+          <motion.p {...fadeUp(0.2)} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#29477A]">
             <MapPin size={15} aria-hidden="true" /> Hyderabad, India · open to relocating to the UAE
           </motion.p>
 
-          <motion.div {...fadeUp(0.26)} className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <motion.div {...fadeUp(0.26)} className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <a
               href="#work"
               className="inline-flex items-center gap-2 rounded-pill bg-[#29477A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#213A66]"
@@ -78,19 +79,11 @@ export function Hero() {
             />
           </motion.div>
 
-          <motion.dl {...fadeUp(0.32)} className="mt-10 grid grid-cols-3 gap-4 border-t border-[#29477A]/10 pt-6">
-            {proof.map((p) => (
-              <div key={p.label}>
-                <dt className="sr-only">{p.label}</dt>
-                <dd className="text-2xl font-extrabold text-[#1B2F52] sm:text-3xl">{p.value}</dd>
-                <dd className="mt-1 text-xs leading-snug text-slate-text sm:text-sm">{p.label}</dd>
-              </div>
-            ))}
-          </motion.dl>
         </div>
 
         {/* Visual: the best design shot, in a browser frame, with a second project behind it */}
-        <motion.div {...fadeUp(0.2)} className="relative mx-auto w-full max-w-2xl pb-10 lg:pb-14">
+        <motion.div {...fadeUp(0.2)} className="mx-auto w-full max-w-2xl">
+          <div className="relative pb-10 lg:pb-14">
           <a
             href="#work"
             aria-label="Rowth Farms storefront, see the project"
@@ -118,6 +111,18 @@ export function Hero() {
               className="h-auto w-full"
             />
           </a>
+          </div>
+
+          {/* Proof numbers under the screenshots */}
+          <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-[#29477A]/10 pt-6 text-center lg:text-left">
+            {proof.map((p) => (
+              <div key={p.label}>
+                <dt className="sr-only">{p.label}</dt>
+                <dd className="text-2xl font-extrabold text-[#1B2F52] sm:text-3xl">{p.value}</dd>
+                <dd className="mt-1 text-xs leading-snug text-slate-text sm:text-sm">{p.label}</dd>
+              </div>
+            ))}
+          </dl>
         </motion.div>
       </div>
     </section>

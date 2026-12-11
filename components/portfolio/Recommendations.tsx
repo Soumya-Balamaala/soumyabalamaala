@@ -8,9 +8,9 @@ import { Reveal, SectionReveal } from './motion';
 import { useTestimonials } from '@/lib/query/hooks';
 import { TestimonialCard } from './TestimonialCard';
 
-const MAX = 5;
+const MAX = 3;
 
-/** Up to five recommendations as scannable cards (photo, name, title), with a link to the rest. */
+/** Up to three recommendations as scannable cards (photo, name, title), with a link to the rest. */
 export function Recommendations() {
   const { data: testimonials = [], isSuccess, isError } = useTestimonials();
   const loaded = isSuccess || isError;
