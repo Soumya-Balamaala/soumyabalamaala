@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, Download, FileText } from 'lucide-react';
 import { ACCODE } from '@/lib/api/shared';
 import { ResumePages } from './ResumePages';
+import { trackingOff } from '@/lib/tracking';
 
 type Tab = 'resume' | 'letter';
 
@@ -82,6 +83,7 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
 
   // A view is counted once per session per document (the pages are cached, so the server can't count them).
   const recordView = useCallback((target: 'resume' | 'cover_letter') => {
+    if (trackingOff()) return;
     const key = `resume-visit:${segment}:${target}`;
     try {
       if (sessionStorage.getItem(key)) return;
@@ -115,7 +117,7 @@ export function ResumeDocuments({ segment, resumeNode, letterNode }: Props) {
           ? '/resume/download'
           : `/${urlSegment}/download`;
     try {
-      const res = await fetch(path);
+      const res = await fetch(trackingOff() ? `${path}?notrack=1` : path);
       if (!res.ok || !(res.headers.get('content-type') ?? '').includes('pdf')) throw new Error(String(res.status));
       const name = /filename="?([^";]+)/.exec(res.headers.get('content-disposition') ?? '')?.[1];
       const url = URL.createObjectURL(await res.blob());

@@ -10,6 +10,12 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.29.0 — Skip counting your own visits (2026-12-14)
+
+- Open any page once with `?notrack=1` (e.g. https://soumyabalamaala.vercel.app/?notrack=1) and that browser stops counting page visits, resume and cover-letter views and downloads; `?notrack=0` counts it again.
+- Saved per browser (localStorage), so do it once on each browser and phone you use. Share the normal links with everyone else.
+- Downloads send `notrack=1` to the console, which skips recording them (needs console 1.107.0).
+
 ### v2.28.2 — Resume and cover letter as separate tabs, View Portfolio button (2026-12-11)
 
 - Resume pages show the resume and cover letter one at a time behind Resume / Cover Letter tabs on every screen size, instead of side by side on wide screens.
