@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { BackendGate } from '@/components/portfolio/BackendGate';
 import { QueryProvider } from '@/components/providers/QueryProvider';
+import { TrackingFlag } from '@/components/portfolio/TrackingFlag';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -45,6 +46,7 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <QueryProvider>
+          <TrackingFlag />
           <BackendGate>{children}</BackendGate>
         </QueryProvider>
       </body>

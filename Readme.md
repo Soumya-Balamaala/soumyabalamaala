@@ -10,6 +10,10 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.29.1 — notrack works on every page and after a # (2026-12-15)
+
+- `?notrack=1` / `?notrack=0` is now read on every page (not only pages that count visits) and also after a `#`, e.g. `/#about?notrack=1` or `/#notrack=1`, including when only the `#` part changes.
+
 ### v2.29.0 — Skip counting your own visits (2026-12-14)
 
 - Open any page once with `?notrack=1` (e.g. https://soumyabalamaala.vercel.app/?notrack=1) and that browser stops counting page visits, resume and cover-letter views and downloads; `?notrack=0` counts it again.

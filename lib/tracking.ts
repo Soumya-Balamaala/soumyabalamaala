@@ -5,7 +5,11 @@ const KEY = 'portfolio-notrack';
 export function trackingOff(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    const flag = new URLSearchParams(window.location.search).get('notrack');
+    // Works on every page and after a #, e.g. /projects?notrack=1, /#about?notrack=1 or /#notrack=1.
+    const flag =
+      new URLSearchParams(window.location.search).get('notrack') ??
+      /[#&?]notrack=([01])\b/.exec(window.location.hash)?.[1] ??
+      null;
     if (flag === '1') localStorage.setItem(KEY, '1');
     if (flag === '0') localStorage.removeItem(KEY);
     return localStorage.getItem(KEY) === '1';
