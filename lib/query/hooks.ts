@@ -7,7 +7,8 @@ import { fetchResumes, type Resume } from '@/lib/api/resumes';
 import { fetchSkills, type SkillsEntry } from '@/lib/api/skills';
 import { fetchTenantConfig, type TenantConfig } from '@/lib/api/tenant';
 import { fetchTestimonials, type Testimonial } from '@/lib/api/testimonials';
-import { fetchJourneys, toTimeline, toAchievements, type JourneyEntry, type AchievementEntry } from '@/lib/api/journeys';
+import { fetchJourneys, toTimeline, type JourneyEntry } from '@/lib/api/journeys';
+import { fetchAchievements, type Achievement } from '@/lib/api/achievements';
 import { fetchCaseStudies, type CaseStudy } from '@/lib/api/caseStudies';
 import { fetchPageBanners, fetchPolicies, fetchVisitCount, type BannerSlide, type Policy } from '@/lib/api/content';
 import type { TimelineEntry } from '@/lib/portfolio-data';
@@ -25,6 +26,7 @@ export const queryKeys = {
   banners: (page: string) => ['page-banners', page] as const,
   policies: ['policies'] as const,
   visitCount: ['visit-count'] as const,
+  achievements: ['achievements'] as const,
 };
 
 export const useTenantConfig = () =>
@@ -33,12 +35,12 @@ export const useTenantConfig = () =>
 export const usePortfolioProjects = () =>
   useQuery<PortfolioProject[]>({ queryKey: queryKeys.projects, queryFn: fetchPortfolioProjects });
 
-// Timeline and achievements share one cached journeys request and derive their own view of it.
+// The timeline is derived from the cached journeys request.
 export const useTimeline = () =>
   useQuery<JourneyEntry[], Error, TimelineEntry[]>({ queryKey: queryKeys.timeline, queryFn: fetchJourneys, select: toTimeline });
 
-export const useAchievements = () =>
-  useQuery<JourneyEntry[], Error, AchievementEntry[]>({ queryKey: queryKeys.timeline, queryFn: fetchJourneys, select: toAchievements });
+// Achievements come from the console's Achievements module (resume section as fallback).
+export const useAchievements = () => useQuery<Achievement[]>({ queryKey: queryKeys.achievements, queryFn: fetchAchievements });
 
 export const useCaseStudies = () => useQuery<CaseStudy[]>({ queryKey: queryKeys.caseStudies, queryFn: fetchCaseStudies });
 

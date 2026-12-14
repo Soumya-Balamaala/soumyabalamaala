@@ -10,10 +10,12 @@ import { APP_VERSION } from '@/config';
 import { usePolicies, useVisitCount } from '@/lib/query/hooks';
 
 const quickLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'My Story', href: '#experience' },
   { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Achievements', href: '#achievements' },
+  { label: 'Recommendations', href: '#recommendations' },
   { label: 'Referral Hub', href: '/referral-hub' },
   { label: 'Contact', href: '#contact' },
   { label: 'Report a Vulnerability', href: '/report-vulnerability' },

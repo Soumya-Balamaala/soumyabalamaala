@@ -7,6 +7,7 @@ import { SectionReveal } from './motion';
 import { useTimeline } from '@/lib/query/hooks';
 import type { TimelineEntry } from '@/lib/portfolio-data';
 import { RetryButton } from './RetryButton';
+import { SectionHeader } from './SectionHeader';
 
 /** "Jun 2025 to Aug 2026" -> "2025 – 2026"; "Jan 2021 to Present" -> "2021 – Present". */
 function yearLabel(duration: string): string {
@@ -57,7 +58,7 @@ function TimelineCard({ entry }: { entry: TimelineEntry }) {
 }
 
 export function Experience() {
-  const ref = useRef<HTMLOListElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start center', 'end center'] });
   const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
@@ -69,20 +70,14 @@ export function Experience() {
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-[10%] h-96 w-96 rounded-full bg-white/25" />
 
       <div className="relative mx-auto max-w-5xl">
-        <motion.header
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, ease }}
-          className="mx-auto mb-14 max-w-2xl text-center"
-        >
-          <h2 className="text-3xl font-extrabold uppercase tracking-wide text-[#29477A] sm:text-4xl">My Story</h2>
-          <span aria-hidden="true" className="mx-auto mt-3 block h-1 w-14 rounded-full bg-[#F5D488]" />
-          <p className="mt-4 text-base leading-relaxed text-[#3A4A66]">
-            From my first React components to production fintech and my own products, the roles that shaped how I build.
-          </p>
-        </motion.header>
+        <SectionHeader
+          eyebrow="Experience"
+          title="My story so far"
+          subtitle="From my first React components to production fintech and my own products, the roles that shaped how I build."
+        />
 
+        {/* Always mounted, so the scroll progress has a target while the timeline loads. */}
+        <div ref={ref}>
         {loading ? (
           <p className="text-center text-sm text-slate-light">Loading timeline...</p>
         ) : isError ? (
@@ -92,7 +87,7 @@ export function Experience() {
         ) : timelineData.length === 0 ? (
           <p className="text-center text-sm text-slate-light">No timeline entries yet.</p>
         ) : (
-          <ol ref={ref} className="relative pb-10">
+          <ol className="relative pb-10">
             {/* dashed track: left edge on phones, centre from md */}
             <span
               aria-hidden="true"
@@ -162,6 +157,7 @@ export function Experience() {
             })}
           </ol>
         )}
+        </div>
       </div>
     </SectionReveal>
   );

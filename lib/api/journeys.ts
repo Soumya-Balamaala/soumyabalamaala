@@ -81,25 +81,3 @@ export function toTimeline(entries: JourneyEntry[]): TimelineEntry[] {
 export async function fetchTimeline(): Promise<TimelineEntry[]> {
   return toTimeline(await fetchJourneys());
 }
-
-export interface AchievementEntry {
-  id: string;
-  title: string;
-  date: string;
-  bullets: string[];
-}
-
-export function toAchievements(entries: JourneyEntry[]): AchievementEntry[] {
-  return entries
-    .filter((e) => e.type === 'achievement' && (e.title || e.role))
-    .map((e) => {
-      const from = e.durationFrom ? formatMonthYear(e.durationFrom) : '';
-      const to = e.current ? 'Present' : e.durationTo ? formatMonthYear(e.durationTo) : '';
-      return {
-        id: e.id,
-        title: (e.title || e.role) ?? '',
-        date: to && to !== from ? `${from} – ${to}` : from,
-        bullets: e.description ?? [],
-      };
-    });
-}

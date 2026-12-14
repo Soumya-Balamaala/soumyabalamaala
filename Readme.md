@@ -10,6 +10,14 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.29.2 — Achievements section, Skills in the navbar, active navbar link (2026-12-15)
+
+- New Achievements section on the homepage, loaded from the console's achievements API (falls back to the achievements in the resume).
+- Navbar and footer now list Work, About, Experience, Skills, Achievements, Recommendations, Referral Hub and Contact, in the same order as the sections on the page.
+- The navbar highlights the section you are reading (navy text and gold underline) as you scroll, on desktop and in the mobile menu.
+- Experience uses the same section heading style as the other sections.
+- The API documentation (SOU-api-documentation.md) is now kept in the repository.
+
 ### v2.29.1 — notrack works on every page and after a # (2026-12-15)
 
 - `?notrack=1` / `?notrack=0` is now read on every page (not only pages that count visits) and also after a `#`, e.g. `/#about?notrack=1` or `/#notrack=1`, including when only the `#` part changes.
