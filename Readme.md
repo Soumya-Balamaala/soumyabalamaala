@@ -10,6 +10,10 @@ Live site: https://soumyabalamaala.vercel.app
 
 
 
+### v2.29.3 — Content stays in English while the console adds languages (2026-12-15)
+
+- Achievements, Skills and Projects are requested with lang=en. The console now publishes SOU in English and Arabic, and without lang its API would return every language at once.
+
 ### v2.29.2 — Achievements section, Skills in the navbar, active navbar link (2026-12-15)
 
 - New Achievements section on the homepage, loaded from the console's achievements API (falls back to the achievements in the resume).

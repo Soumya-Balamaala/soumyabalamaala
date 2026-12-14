@@ -14,7 +14,7 @@ export async function fetchSkills(): Promise<SkillsEntry[]> {
   const items: SkillsEntry[] = [];
   let page = 1;
   for (;;) {
-    const result = await getJson<SkillsPage>(`/api/skills?accode=${ACCODE}&page=${page}&pageSize=50`);
+    const result = await getJson<SkillsPage>(`/api/skills?accode=${ACCODE}&lang=en&page=${page}&pageSize=50`);
     const pageItems = result?.data?.items ?? [];
     items.push(...pageItems);
     const total = result?.data?.total ?? items.length;

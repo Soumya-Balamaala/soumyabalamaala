@@ -58,7 +58,7 @@ export interface Achievement {
 /** Achievements managed in the console (Achievements module). Falls back to the resume's Achievements section. */
 export async function fetchAchievements(): Promise<Achievement[]> {
   try {
-    const res = await getJson<{ data?: { items?: Achievement[] } }>(`/api/achievements?accode=${ACCODE}`);
+    const res = await getJson<{ data?: { items?: Achievement[] } }>(`/api/achievements?accode=${ACCODE}&lang=en`);
     const items = res?.data?.items ?? [];
     if (items.length) return items;
   } catch {
